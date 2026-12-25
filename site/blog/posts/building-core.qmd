@@ -1,0 +1,252 @@
+---
+title: "Building CORE: Shared GPU Infrastructure for AI Research"
+description: "How we built a shared research environment at Maum.AI, from the Slurm client on a researcher’s laptop to the storage behind a distributed training run."
+date: 2026-12-25
+categories: [ML systems, infrastructure]
+lang: en
+citation:
+  id: choi2026core
+  type: post-weblog
+  url: https://suhwanchoi.me/blog/posts/building-core.html
+---
+
+I led the design and deployment of **CORE** (Compute-Oriented Research Environment), [Maum.AI](https://maum.ai/)’s shared platform for language, speech, vision, and robotics research. We started with twelve DGX H100 servers. By October 2026, CORE spanned two sites with **156 GPUs and 584 TiB of usable capacity on all-NVMe CephFS clusters**.
+
+My background is in multimodal AI research, and CORE was my first foray into infrastructure engineering. In designing the platform, I drew on established practices across large-scale AI clusters and academic HPC centers, from network topology and distributed storage to workload scheduling and software environments. Among the many useful references were [NVIDIA’s DGX BasePOD architecture](https://docs.nvidia.com/dgx-basepod/reference-architecture-infrastructure-foundation-enterprise-ai/latest/reference-architectures.html) and [SK Telecom’s account of building and operating its AI training cluster](https://www.youtube.com/watch?v=gDm6LG--ysw).
+
+Our initial deployment relied heavily on [NVIDIA DeepOps](https://github.com/NVIDIA/deepops). Over time, we replaced its components with our own Ansible playbooks and tooling. Today, we deploy our second cluster without any dependency on DeepOps.
+
+[![CORE in October 2026. Each compute tile represents one server. Select the diagram to enlarge it.](core-architecture.svg){fig-alt="On premises, 96 H100s and four A100s share Harbor and Cepheid. In the cloud, 48 H200s and eight L40S GPUs share Aurora. Each site has its own Slurm controller."}](core-architecture.svg)
+
+## One client for two Slurm clusters
+
+I built the `core` CLI to submit existing Slurm scripts from a laptop to either site. A profile maps each GPU group to its Slurm controller and partitions. It also records which paths the login host can see and how to reach the compute nodes.
+
+| Operation | How CORE handles it |
+|:--|:--|
+| Interactive development | `core shell` creates a Slurm allocation and opens an SSH session on the assigned host. Researchers can reconnect to a retained session. |
+| Local file access | `core mount` serves shared paths through the login host. A node-local mount holds a CPU-only allocation until unmount or expiry. |
+| Batch submission | `core submit` sends the script and resource requests to the site’s [Slurm REST API](https://slurm.schedmd.com/rest.html). The same script runs with `sbatch` on the cluster. |
+| Experiment logs | `core logs` follows local output on the allocated node while the job runs. Shared logs remain accessible through the login host after the allocation ends. |
+
+Submission leaves code and data transfer to the researcher. The script references a project, environment, and dataset already staged at the destination. On the cloud site the client reaches Slurm’s REST API over SSH, so the scheduler endpoint can stay private.
+
+### GPU placement in the dashboard
+
+A DGX can belong to several Slurm partitions with different scheduling policies. Summing their free GPU counts double-counts devices, and even a correct total hides fragmentation. The dashboard reconstructs placement by physical node, accounts for reservations and drained hosts, and shows running and pending jobs alongside that view.
+
+```{=html}
+<figure class="core-screen">
+<video controls muted playsinline preload="metadata" poster="core-dashboard.png" width="1440" height="820" aria-label="Dashboard replay. Job 24 waits until h1 becomes free, then starts on h1 and h3 through h5.">
+  <source src="core-dashboard.mp4" type="video/mp4">
+  <a href="core-dashboard.mp4">Download the dashboard replay</a>
+</video>
+<figcaption>CORE dashboard replay with sample jobs. The node view preserves placement information that disappears in site-wide utilization figures.</figcaption>
+</figure>
+```
+
+Each controller refreshes independently. If one site is slow, its last result remains visible with a timestamp while the other site continues to update.
+
+## Personal tools and shared runtimes
+
+We recommend keeping personal utilities in user space and managing common toolchains centrally. This lets researchers update their own tools without changing the environment of a running experiment.
+
+**Personal tools.** For command-line utilities used across projects, [`pixi global install`](https://pixi.prefix.dev/latest/reference/cli/pixi/global/install/) keeps tools in the user’s home directory. Researchers can update them independently of both the cluster’s software stack and their projects’ Python environments.
+
+**Shared toolchains.** We follow the HPC convention of providing CUDA and other libraries as versioned [environment modules](https://spack.readthedocs.io/en/latest/module_file_support.html). On premises, Spack generates the modules for Lmod from a shared installation on NFS. We pin the package repository to a commit and install builds under their spec hashes, so teams can adopt a new version at their own pace.
+
+**Experiment environments.** For distributed training, we recommend keeping the image reference in the batch script. Enroot imports the image once into a shared SquashFS file, and Slurm’s [Pyxis](https://github.com/NVIDIA/pyxis) plugin launches tasks across the allocation from that file. We use 400 Gb/s InfiniBand for inter-node collectives.
+
+A tool can move between these categories. Researchers initially installed [Charliecloud](https://charliecloud.io/latest/index.html)’s image tools through Pixi to run [vla-eval](https://github.com/allenai/vla-evaluation-harness/blob/main/docs/runtimes.md) benchmarks without root privileges or a Docker daemon. Once shared evaluation jobs depended on Charliecloud, we deployed the runtime through Ansible at both sites. Jobs can now pull, convert, and run images with the system `PATH`, regardless of who submits them.
+
+Our researchers were already using remote editors and notebooks over SSH on individual DGX machines. To preserve that workflow under centralized scheduling, we used [`pam_slurm_adopt`](https://slurm.schedmd.com/pam_slurm_adopt.html) to attach SSH sessions to Slurm allocations. Editors and notebook kernels inherit the same CPU and GPU constraints as batch jobs.
+
+## Storage for concurrent training runs
+
+In July 2025, I compared how six university computing centers organized storage and enforced quotas. [Yale](https://docs.ycrc.yale.edu/data/hpc-storage/) and [NCSA](https://docs.ncsa.illinois.edu/systems/icc/en/latest/user_guide/storage_data.html) distinguish home, project, and scratch space. In CORE, we organized shared storage by who manages the data. Personal workspaces live under `users/`, individual projects under `projects/`, and datasets shared across a team’s projects under `groups/`.
+
+Yale’s quotas on both bytes and file counts were particularly relevant for datasets with millions of small files. In CephFS, we capped both bytes and directory entries, including subdirectories.
+
+**Harbor** pools the NVMe drives in our DGX hosts for home directories and cold data. **Cepheid** puts active datasets, project files, and caches on dedicated servers so that rebooting a training node leaves the storage daemons serving its peers online. **Aurora** uses the local NVMe drives on six leased H200 hosts, with part of each host’s memory reserved for Ceph and the page cache.
+
+```{=html}
+<figure class="core-map core-storage">
+  <div class="core-tier">
+    <strong>Cepheid · 12 DGX clients</strong>
+    <span>200 GbE per host</span>
+  </div>
+  <div class="core-fabric">Shared 200 GbE fabric · client I/O and inter-OSD traffic</div>
+  <div class="core-drives" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <div class="core-tier"><strong>8 storage servers</strong><span>8 × 7.68 TB NVMe per server</span></div>
+  <div class="core-pools">
+    <div><strong>Bulk data · 6+2 erasure coding</strong><div class="core-blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>Six data fragments and two parity fragments per stripe</div>
+    <div><strong>Hot data · 3 replicas</strong><div class="core-blocks copies" aria-hidden="true"><i></i><i></i><i></i></div>Three copies of each object for I/O-intensive directories</div>
+  </div>
+  <figcaption>Both pools share all 64 NVMe drives. The eight storage links provide 200 GB/s of aggregate line rate in each direction.</figcaption>
+</figure>
+```
+
+On Cepheid, [directory-level placement](https://docs.ceph.com/en/latest/cephfs/file-layouts/) lets us choose a storage policy for each workload within one namespace. Most data goes to the 6+2 erasure-coded pool. For small files and random access, we can assign a directory to the three-replica pool. On one DGX client, a 70/30 mix of 4 KiB random reads and writes reached 269K IOPS on the replicated pool, up from 199K on the erasure-coded pool.
+
+### Bandwidth on production mounts
+
+Across twelve concurrent DGX clients, the replicated pool delivered **162 GB/s of sequential reads**, 81% of the aggregate storage-side line rate. Writes also consume network capacity for replication.
+
+| Workload | Aggregate read | Aggregate write |
+|:--|--:|--:|
+| Sequential, 16 MiB | 162.0 GB/s | 31.3 GB/s |
+| Random, 4 KiB | 2.23M IOPS | 595K IOPS |
+
+<details class="core-method">
+<summary>Benchmark configuration · fio, April 2026</summary>
+
+We used direct I/O on production mounts. The sequential test ran 64 jobs per client at queue depth 16 with a stripe count of 32 for 20 seconds. For random I/O we report the higher result per direction from two runs, 32 jobs at depth 64 for 15 seconds and 64 jobs at depth 128 for 10 seconds. These are peak rates over short runs.
+
+</details>
+
+### The cost of speculative reads
+
+For a full-stripe read on the 6+2 pool, Ceph’s [`fast_read`](https://docs.ceph.com/en/latest/rados/operations/pools/#fast-read) requests all eight fragments and uses the first six responses. This reduces exposure to a slow device at the cost of a third more fragment traffic. On Cepheid, those requests compete with client I/O on the same links.
+
+```{=html}
+<figure class="core-chart">
+<div class="bench-key"><span>fast_read on</span><span>fast_read off</span></div>
+<div class="bench-panels">
+<div><strong>Sequential read · GB/s</strong>
+<div class="bench-pair"><span>Storage 3</span><div>
+<div class="bench-bar" style="--ratio:0.5800">14.5</div>
+<div class="bench-bar" style="--ratio:0.8280">20.7</div>
+</div></div>
+<div class="bench-pair"><span>Storage 5</span><div>
+<div class="bench-bar" style="--ratio:0.6800">17.0</div>
+<div class="bench-bar" style="--ratio:0.8320">20.8</div>
+</div></div>
+<div class="bench-pair"><span>DGX 3</span><div>
+<div class="bench-bar" style="--ratio:0.4720">11.8</div>
+<div class="bench-bar" style="--ratio:0.6760">16.9</div>
+</div></div>
+<div class="bench-pair"><span>DGX 7</span><div>
+<div class="bench-bar" style="--ratio:0.4080">10.2</div>
+<div class="bench-bar" style="--ratio:0.5440">13.6</div>
+</div></div>
+<div class="bench-pair"><span>DGX 10</span><div>
+<div class="bench-bar" style="--ratio:0.9200">23.0</div>
+<div class="bench-bar" style="--ratio:0.8760">21.9</div>
+</div></div>
+</div>
+<div><strong>Random read · thousands of IOPS</strong>
+<div class="bench-pair"><span>Storage 3</span><div>
+<div class="bench-bar" style="--ratio:0.5000">140</div>
+<div class="bench-bar" style="--ratio:0.7571">212</div>
+</div></div>
+<div class="bench-pair"><span>Storage 5</span><div>
+<div class="bench-bar" style="--ratio:0.5107">143</div>
+<div class="bench-bar" style="--ratio:0.7429">208</div>
+</div></div>
+<div class="bench-pair"><span>DGX 3</span><div>
+<div class="bench-bar" style="--ratio:0.5679">159</div>
+<div class="bench-bar" style="--ratio:0.9357">262</div>
+</div></div>
+<div class="bench-pair"><span>DGX 7</span><div>
+<div class="bench-bar" style="--ratio:0.4536">127</div>
+<div class="bench-bar" style="--ratio:0.9036">253</div>
+</div></div>
+<div class="bench-pair"><span>DGX 10</span><div>
+<div class="bench-bar" style="--ratio:0.5679">159</div>
+<div class="bench-bar" style="--ratio:0.9429">264</div>
+</div></div>
+</div>
+</div><figcaption>Cepheid, April 2026. Paired measurements on two storage hosts and three remote DGX clients using the 6+2 pool.</figcaption></figure>
+```
+
+Disabling `fast_read` raised random read IOPS by 45–99% across the five hosts. Sequential throughput rose on four. The fifth was already reading at 23 GB/s on a 25 GB/s link and lost 1.1 GB/s. We left speculative reads disabled on Cepheid.
+
+On Aurora, striping files across eight objects at 1 MiB intervals improved single-stream reads from 1.4 to 2.2 GiB/s. Across six hosts issuing concurrent 4 MiB direct writes, partial-stripe writes cut aggregate throughput from 32 to 6.4 GiB/s, so we kept the default stripe count of one. In a separate checkpoint test on one host, eight writers producing separate shards reached 17 GiB/s, compared with 1.5–2.0 GiB/s for one writer.
+
+### Metadata isolation
+
+A 16-GPU audio training job exposed a different limit. Its 128 data loader workers opened individual samples from a tree of 13.7 million files. On the same CephFS metadata server (MDS), `git status` on a 269-file checkout took several seconds.
+
+We [pinned the audio subtree](https://docs.ceph.com/en/latest/cephfs/multimds/#manually-pinning-directory-trees-to-a-particular-rank) to another MDS rank while the job was running. The measurements below are from the original rank and the small checkout.
+
+| Operation | Before pinning | After pinning |
+|:--|--:|--:|
+| Lookup | 197.3 ms | 0.096 ms |
+| Open | 210.5 ms | 0.042 ms |
+| `git status` on 269 files | 3.5–7.8 s | 0.01 s |
+
+The distinction between adding metadata capacity and assigning ownership mattered. On Aurora we alternated between one and three active MDS ranks with dynamic balancing disabled and no explicit pins. Rank zero handled roughly 285,000 requests in each run. The additional ranks mostly forwarded requests.
+
+Pinning isolated the other clients. The audio loader still opened a file per sample. Reducing that demand calls for a change to the dataset layout, such as [packing samples into shards](https://github.com/epishelf/blobpack) and reading them by offset.
+
+We also exposed CephFS metadata directly in `core storage`. The browser reads recursive byte and entry counters for each immediate child of a directory. It can rank large dataset trees by size without walking their descendants. It reports the tightest visible [quota](https://docs.ceph.com/en/latest/cephfs/quota/) for each resource independently, since the limits on bytes and directory entries can come from different ancestors.
+
+## Scheduling shared GPUs
+
+Our initial queue served jobs largely in submission order. For a project that needed six whole DGX hosts, an exclusive reservation made placement predictable but could leave 48 GPUs unavailable to other teams between runs.
+
+When I proposed priority scheduling in July 2025, teams had two distinct requirements. Researchers needed to express urgency within a queue, and projects needed to reclaim a bounded amount of capacity from jobs already running.
+
+We used Slurm’s job QoS for urgency and partition priority for preemption. Within each tier, Slurm combines queue age with one of four levels from `low` to `urgent`. A project’s **slot** caps how many GPUs it can use in a higher, protected tier. Beyond that cap the same project can run ordinary jobs on spare GPUs.
+
+```{=html}
+<figure class="core-slots">
+  <strong>Preemption across two projects</strong>
+  <div class="slot-key"><span class="a">A · protected</span><span class="ordinary">A · preemptible</span><span class="b">B · protected</span></div>
+  <div class="core-pool">
+    <div class="slot-head"><span>Node</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+    <div><span>Initial</span><b class="a">A1</b><b class="a">A2</b><b class="b">B1</b><b>Free</b><b>Free</b><b>Free</b></div>
+    <div><span>A adds 24 GPUs</span><b class="a">A1</b><b class="a">A2</b><b class="b">B1</b><b class="ordinary">A3</b><b class="ordinary">A4</b><b class="ordinary">A5</b></div>
+    <div><span>B adds 16 GPUs</span><b class="a">A1</b><b class="a">A2</b><b class="b">B1</b><b class="ordinary">A3</b><b class="b">B2</b><b class="b">B3</b></div>
+  </div>
+  <figcaption>Illustrative schedule with six eight-GPU nodes. A and B have protected caps of 16 and 32 GPUs. Each job occupies one node. After the ten-minute exemption, Slurm requeues A4 and A5 so B2 and B3 can start on nodes 5 and 6. All other jobs stay in place.</figcaption>
+</figure>
+```
+
+### Implementing per-project GPU slots
+
+| Slurm mechanism | Effect on a project |
+|:--|:--|
+| Job QoS | Each job has one QoS. Using it for the slot consumes the field we use for urgency. |
+| Account-wide GPU limit | Ordinary jobs also count against the cap. |
+| One shared slot partition | A single `MaxTRESPerAccount` value gives every project the same cap. |
+| One slot partition per project | Each partition has its own account allowlist and cap on the same physical nodes. |
+
+I implemented per-project partitions with [`preempt/partition_prio`](https://slurm.schedmd.com/preempt.html#config). Each shares the same physical hosts, restricts access through `AllowAccounts`, and runs at `PriorityTier=2` above the ordinary partition at tier 1. A [partition QoS](https://slurm.schedmd.com/qos.html#partition) sets the cap, for example `GrpTRES=gres/gpu=16`.
+
+A single submission can target both tiers and request high queue priority in either.
+
+Even an `urgent` ordinary job is eligible for preemption after its first ten minutes. Slot jobs cannot preempt one another. The policy counts GPUs. Slurm preempts whole jobs. Reclaiming one node from a four-node run can interrupt all four. A requeueable job has 120 seconds after `SIGTERM` before forced termination, and its script restarts from the beginning. That makes checkpoint completion time and recovery from partial writes part of the cost of sharing capacity.
+
+We define Slurm accounting policies in YAML. Our deployment tool reconciles the accounting database with that configuration, applying updates separately from deletions so we can stage new policies before retiring old ones. We rolled out per-project slots while 154 jobs were running across the cluster. None were interrupted or requeued.
+
+## Monitoring across sites
+
+We use the same Ansible inventory to deploy agents and generate Prometheus scrape targets. When a distributed run slows down, we can trace GPU utilization by Slurm job ID across hosts and compare it with link drops, storage latency, and logs over the same interval. On premises, Slurm hooks maintain the mapping that [DCGM exporter](https://github.com/NVIDIA/dcgm-exporter) uses to label each device.
+
+```{=html}
+<figure class="core-map core-observe">
+  <a href="core-monitoring.svg" aria-label="Enlarge the CORE monitoring diagram">
+    <picture>
+      <source media="(max-width: 640px)" srcset="core-monitoring-mobile.svg">
+      <img src="core-monitoring.svg" alt="Slurm job IDs label GPU metrics in Prometheus. Grafana combines those metrics with host logs from Loki. The watchdog and Grafana both send notifications to Slack.">
+    </picture>
+  </a>
+  <figcaption>Cloud telemetry reaches the on-premises stack over SSH. A separate watchdog checks Grafana and sends a daily summary to Slack.</figcaption>
+  <details>
+    <summary>PromQL from four CORE dashboard panels</summary>
+  <div><b>Slurm</b> · Pending jobs per partition<pre><code>slurm_partition_jobs_pending{site=~"$site"} &gt; 0</code></pre></div>
+  <div><b>DCGM</b> · GPU utilization per Slurm job (%)<pre><code>avg by (site, hpc_job) (DCGM_FI_DEV_GPU_UTIL{hpc_job!=""})</code></pre></div>
+  <div><b>Network</b> · IB link drops<pre><code>sum by (instance, device) (increase(node_infiniband_link_downed_total[$__rate_interval])) &gt; 0</code></pre></div>
+  <div><b>Ceph</b> · Average OSD Latency<pre><code>avg(ceph_osd_apply_latency_ms{ceph_cluster="cepheid"}) / 1000</code></pre></div>
+  </details>
+</figure>
+```
+
+## Conclusion
+
+Building CORE alongside my own research gave me an unusual perspective on research infrastructure. I was responsible for the platform our researchers shared, while depending on it every day for my own experiments.
+
+From both perspectives, the measure of a research computing platform is ultimately how much research it enables. GPU utilization and storage throughput are useful metrics, but so are the time it takes to launch a new experiment, the freedom to try an unconventional software stack, and the ability to scale a promising idea from a single GPU to an entire cluster.

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 232" font-family="Arial, sans-serif" text-anchor="middle" font-size="21">
+  <title>Multiple models connect to multiple benchmarks through vla-eval</title>
+  <g fill="none" stroke="#718394" stroke-width="3">
+    <path d="M61 50V66H319V50M190 50V97M190 139V166M61 182V166H319V182"/>
+  </g>
+  <g fill="#fff3f6" stroke="#dc8aa7" stroke-width="2">
+    <rect x="2" y="4" width="118" height="46" rx="7"/>
+    <rect x="131" y="4" width="118" height="46" rx="7"/>
+    <rect x="260" y="4" width="118" height="46" rx="7"/>
+  </g>
+  <g fill="#8a2348">
+    <text x="61" y="34">OpenVLA</text>
+    <text x="190" y="34">CogACT</text>
+    <text x="319" y="34">GR00T</text>
+  </g>
+  <rect x="106" y="88" width="168" height="56" rx="9" fill="#e8edfc" stroke="#8295d7" stroke-width="2"/>
+  <text x="190" y="125" font-weight="bold" font-size="28" fill="#274379">vla-eval</text>
+  <g fill="#eaf7f4" stroke="#68a8a2" stroke-width="2">
+    <rect x="2" y="182" width="118" height="46" rx="7"/>
+    <rect x="131" y="182" width="118" height="46" rx="7"/>
+    <rect x="260" y="182" width="118" height="46" rx="7"/>
+  </g>
+  <g fill="#135c56">
+    <text x="61" y="212">LIBERO</text>
+    <text x="190" y="212">CALVIN</text>
+    <text x="319" y="212">Simpler</text>
+  </g>
+</svg>

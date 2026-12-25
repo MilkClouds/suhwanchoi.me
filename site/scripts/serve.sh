@@ -21,4 +21,4 @@ done
 [ -n "$py" ] || { echo "error: no working python found" >&2; exit 1; }
 
 echo "Serving _site/ at http://localhost:$port/  (Ctrl-C to stop)"
-exec "$py" -m http.server "$port" --directory _site
+exec "$py" site/scripts/preview.py "$port"
