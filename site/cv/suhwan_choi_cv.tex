@@ -118,17 +118,6 @@
     \endonecolentry
 } % new environment for two column entries (dates, positions)
 
-\newenvironment{pubentry}[2][]{
-    \onecolentry
-    \def\secondColumn{#2}
-    \setcolumnwidth{\fill, 2 cm}
-    \begin{paracol}{2}
-}{
-    \switchcolumn \raggedleft \secondColumn
-    \end{paracol}
-    \endonecolentry
-} % new environment for publication entries (author position)
-
 \newenvironment{header}{
     \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
 }{
@@ -195,7 +184,17 @@
     I work on embodied intelligence, multimodal foundation models, and scalable methods for robot learning and evaluation.
 \end{onecolentry}
 
-\section{Experience}
+\section{Education}
+
+\begin{twocolentry}{
+        \textit{2021 – Present}
+    }
+    \textbf{Seoul National University}
+
+    \textit{B.S. candidate in Physics \& Computer Science and Engineering}
+\end{twocolentry}
+
+\section{Research Experience}
 
 \begin{twocolentry}{
         \textit{Feb 2024 – Present}
@@ -232,511 +231,177 @@
     \end{highlights}
 \end{onecolentry}
 
+\definecolor{molmoPink}{HTML}{F0529C}
+\newcommand{\coreheart}{\textcolor{molmoPink}{\fontsize{4.6}{5}\selectfont\faHeart}}
+\newcommand{\coremark}{\raisebox{0.34em}{\coreheart}}
+% Match the homepage's Selected papers in release order.
 \section{Selected Publications}
 
-\begin{samepage}
-    \begin{pubentry}{
-            1st author
-        }
-        \textbf{PonderPounce: A Pretrained MLLM as an Episode Context Engine for Robot Control}
+\begin{onecolentry}
+    \small * Equal contribution \quad † Corresponding author\hfill\hrefWithoutArrow{https://suhwanchoi.me/\#research}{Research page}
+\end{onecolentry}
 
-        \vspace{0.10 cm}
+\newcounter{publication}
+\newcommand{\publication}[4]{%
+    \vspace{0.34 cm}
+    \begin{onecolentry}
+        \stepcounter{publication}%
+        \makebox[1.55em][l]{[\arabic{publication}]}%
+        \begin{minipage}[t]{\dimexpr\linewidth-1.55em\relax}
+            \raggedright
+            \hrefWithoutArrow{#1}{\color{black}\textbf{#2}}\par
+            \vspace{0.10 cm}
+            {\small #3\par}
+            \vspace{0.10 cm}
+            #4
+        \end{minipage}
+    \end{onecolentry}
+}
 
-        \small \textbf{Suhwan Choi}*, Jaeyoon Jung*, Sungkyung Kim, Yunsung Lee†, Youngjae Yu†
+% \publication{https://arxiv.org/abs/2612.27404}
+%     {COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in~Long-Horizon~Kitchen~Tasks}
+%     {Jin Hyeon Kim*, Seonghu Jeon*, Hyunkoo Lee*, Tongmin Kim*, Junsu Kim*, MinSeo Kim*, Jiwon Kang*, Junhyeok Choi*, \textbf{Suhwan~Choi}*, Jaeyoon Jung*, Woojin Cheong*, Jaeeun Lee*, Kyochul Jang, Jisang Han, Hyeongmin Lee, Yuke Zhu, Danfei Xu, Jiajun Wu, Marc Pollefeys, Sunghwan Hong†, Youngjae Yu†, Seungryong Kim†, Yunsung~Lee†}
+%     {arXiv 2026 \hrefWithoutArrow{https://worv-ai.github.io/COOK-E/}{[Project]} \hrefWithoutArrow{https://github.com/worv-ai/COOK-E}{[Code]}}
 
-        \vspace{0.10 cm}
+% \publication{https://arxiv.org/abs/2612.17541}
+%     {Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners}
+%     {Hyeongmin Lee*†, Seonghu Jeon*, Sunghwan Hong, Jaeyoon Jung, \textbf{Suhwan~Choi}, Jin Hyeon Kim, Seungryong Kim†, Yunsung~Lee†}
+%     {arXiv 2026 \hrefWithoutArrow{https://worv-ai.github.io/collaparte/}{[Project]} \hrefWithoutArrow{https://github.com/worv-ai/collaparte}{[Code]}}
 
-        arXiv 2026 (under review) \href{https://arxiv.org/abs/2608.24115}{[arXiv]} \href{https://worv-ai.github.io/ponderpounce/}{[Website]}
-    \end{pubentry}
-\end{samepage}
+\publication{https://allenai.org/papers/molmo3}
+    {Molmo3: Unifying Visual Grounding and 3D Understanding in a Fully~Open~Vision-Language~Model}
+    {Chris Dongjoo Kim\coremark*, Sangho Lee\coremark*, Christopher Clark\coremark*, Heeseung Yun\coremark, Jaehyeon Son\coremark, \textbf{Suhwan~Choi}\coremark, Yeonseok~Jung\coremark, Taira Anderson\coremark, Sangkyu Lee, Weikai Huang, Savya Khosla, Yue Yang, Vincent Shao, Jaemin Cho, Rohun Tripathi, Zhongzheng Ren, Jae Sung Park, Winson Han, Zsolt Kira, Gunhee Kim, Ranjay Krishna\coremark, Noah~A.~Smith\coremark}
+    {Technical report 2026 \quad {\small\raisebox{0.1em}{\coreheart}\,Core contributor} \hrefWithoutArrow{https://allenai.org/blog/molmo3}{[Project]}}
 
-\vspace{0.2 cm}
+% \publication{https://arxiv.org/abs/2611.26996}
+%     {PonderPounce-WM: When Does Predicting the Future Help Context-Dependent~Robot~Control?}
+%     {Jaeyoon Jung, \textbf{Suhwan~Choi}, Yunsung~Lee†, Youngjae Yu†}
+%     {NeurIPS 2026 Workshop (PhysWorldAI) \hrefWithoutArrow{https://worv-ai.github.io/ponderpounce-wm/}{[Project]}}
 
-% \begin{samepage}
-%     \begin{pubentry}{
-%             10th author
-%         }
-%         \textbf{WorldCam: Interactive Autoregressive 3D Gaming Worlds with Camera Pose as a Unifying Geometric Representation}
-%
-%         \vspace{0.10 cm}
-%
-%         \small Jisu Nam, Yicong Hong, Chun-Hao Paul Huang, Feng Liu, JoungBin Lee, Jiyoung Kim, Siyoon Jin, Yunsung Lee, Jaeyoon Jung, \textbf{Suhwan Choi}, Seungryong Kim†, Yang Zhou†
-%
-%         \vspace{0.10 cm}
-%
-%         CVPR 2026 Workshop (Video World Models) \href{https://cvlab-kaist.github.io/WorldCam/}{[Website]} \href{https://videoworldmodel-workshop.github.io/}{[Workshop]}
-%     \end{pubentry}
-% \end{samepage}
+\publication{https://arxiv.org/abs/2608.24115}
+    {PonderPounce: A Pretrained MLLM as an Episode Context Engine for Robot Control}
+    {\textbf{Suhwan~Choi}*, Jaeyoon Jung*, Sungkyung Kim, Yunsung~Lee†, Youngjae Yu†}
+    {NeurIPS 2026 Workshop (Robot Learning) \hrefWithoutArrow{https://worv-ai.github.io/ponderpounce/}{[Project]}}
 
-% \vspace{0.2 cm}
+% \publication{https://arxiv.org/abs/2603.16871}
+%     {WorldCam: Interactive Autoregressive 3D Gaming Worlds with Camera Pose as a Unifying~Geometric~Representation}
+%     {Jisu Nam, Yicong Hong, Chun-Hao Paul Huang, Feng Liu, JoungBin Lee, Jiyoung Kim, Siyoon Jin, Yunsung Lee, Jaeyoon Jung, \textbf{Suhwan~Choi}, Seungryong Kim†, Yang Zhou†}
+%     {CVPR 2026 Workshop (Video World Models) \hrefWithoutArrow{https://cvlab-kaist.github.io/WorldCam/}{[Project]}}
 
-\begin{samepage}
-    \begin{pubentry}{
-            1st author
-        }
-        \textbf{vla-eval: A Unified Evaluation Harness for Vision-Language-Action Models}
+\publication{https://arxiv.org/abs/2603.13966}
+    {vla-eval: A Unified Evaluation Harness for Vision-Language-Action Models}
+    {\textbf{Suhwan~Choi}, Yunsung Lee, Yubeen Park, Chris Dongjoo Kim, Ranjay Krishna, Dieter Fox, Youngjae Yu}
+    {ICRA 2026 Workshop (VLA Pipelines for Real Robots) \hrefWithoutArrow{https://github.com/allenai/vla-evaluation-harness}{[Project]}}
 
-        \vspace{0.10 cm}
+% \publication{https://arxiv.org/abs/2511.20216}
+%     {CostNav: A Navigation Benchmark for Real-World Economic-Cost Evaluation~of~Physical~AI~Agents}
+%     {Haebin Seong*, Sungmin Kim*, Yongjun Cho*, Myunchul Joe, Geunwoo Kim, Yubeen Park, Sunhoo Kim, Samwoo Seong, Yoonshik Kim, \textbf{Suhwan~Choi}, Jaeyoon Jung, Jiyong Youn, Jinmyung Kwak, Sunghee Ahn, Jaemin Lee, Younggil Do, Seungyeop Yi, Woojin Cheong, Minhyeok Oh, Minchan Kim, Seongjae Kang, Youngjae Yu†, Yunsung~Lee†}
+%     {CoRL 2026 \quad CVPR 2026 Workshop (ScaleBot) \hrefWithoutArrow{https://worv-ai.github.io/costnav/}{[Project]} \hrefWithoutArrow{https://github.com/worv-ai/CostNav}{[Code]}}
 
-        \small \textbf{Suhwan Choi}, Yunsung Lee, Yubeen Park, Chris Dongjoo Kim, Ranjay Krishna, Dieter Fox, Youngjae Yu
+\publication{https://arxiv.org/abs/2510.05684}
+    {D2E: Scaling Vision-Action Pretraining on Desktop Data for Transfer to Embodied AI}
+    {\textbf{Suhwan~Choi}*, Jaeyoon Jung*, Haebin Seong*, Minchan Kim, Minyeong Kim, Yongjun Cho, Yoonshik Kim, Yubeen Park, Youngjae Yu†, Yunsung~Lee†}
+    {ICLR 2026 \hrefWithoutArrow{https://worv-ai.github.io/d2e/}{[Project]}}
 
-        \vspace{0.10 cm}
+% \publication{https://arxiv.org/abs/2505.11881}
+%     {Revisiting Residual Connections: Orthogonal Updates for Stable and Efficient~Deep~Networks}
+%     {Giyeong Oh, Woohyun Cho, Siyeol Kim, \textbf{Suhwan~Choi}, Youngjae Yu†}
+%     {NeurIPS 2025}
 
-        ICRA 2026 Workshop (VLA Pipelines for Real Robots) \href{https://github.com/allenai/vla-evaluation-harness}{[Code]} \href{https://icra2026vlapipeline.github.io/}{[Workshop]}
-    \end{pubentry}
-\end{samepage}
+\publication{https://arxiv.org/abs/2410.01273}
+    {CANVAS: Commonsense-Aware Navigation System for Intuitive Human-Robot Interaction}
+    {\textbf{Suhwan~Choi}*, Yongjun Cho*, Minchan Kim*, Jaeyoon Jung*, Myunchul Joe, Yubeen Park, Minseo Kim, Sungwoong Kim, Sungjae Lee, Hwiseong Park, Jiwan Chung, Youngjae Yu†}
+    {ICRA 2025 \hrefWithoutArrow{https://worv-ai.github.io/canvas/}{[Project]}\\ NeurIPS 2024 Workshop (Open-World Agents) \hrefWithoutArrow{https://sites.google.com/view/open-world-agents/awards}{\textcolor{red}{\textbf{(Outstanding Paper Award, 3\%)}}}}
 
-\vspace{0.2 cm}
+% \publication{https://arxiv.org/abs/2403.16167}
+%     {ESREAL: Exploiting Semantic Reconstruction to Mitigate Hallucinations in~Vision-Language~Models}
+%     {Minchan Kim*, Minyeong Kim*, Junik Bae*, \textbf{Suhwan~Choi}, Sungkyung Kim, Buru Chang†}
+%     {ECCV 2024}
 
-\begin{samepage}
-    \begin{pubentry}{
-            1st author
-        }
-        \textbf{D2E: Scaling Vision-Action Pretraining on Desktop Data for Transfer to Embodied AI}
+\section{Research Engineering \& Open Source}
+\newcommand{\repo}[2]{\hrefWithoutArrow{https://github.com/#1}{\textbf{#2}}}
+\newcommand{\projectentry}[2]{%
+    \begin{onecolentry}
+        \textbf{#1}
+        \begin{itemize}[leftmargin=0.55cm,topsep=1pt,itemsep=1pt,parsep=0pt]
+            #2
+        \end{itemize}
+    \end{onecolentry}
+    \vspace{0.10 cm}
+}
 
-        \vspace{0.10 cm}
+\projectentry{\repo{allenai/vla-evaluation-harness}{vla-eval}}{
+    \item Primary author of a unified VLA evaluation framework with isolated environments for 20 benchmarks.
+    \item Episode sharding and batched inference cut runtime for 2,000 LIBERO episodes on one H100 from 14 hours to 18 minutes. The \hrefWithoutArrow{https://allenai.github.io/vla-evaluation-harness/leaderboard/}{leaderboard} aggregates results from 600+ papers to compare reported scores for the same model.
+}
 
-        \small \textbf{Suhwan Choi}*, Jaeyoon Jung*, Haebin Seong*, Minchan Kim, Minyeong Kim, Yongjun Cho, Yoonshik Kim, Yubeen Park, Youngjae Yu†, Yunsung Lee†
+\projectentry{\repo{open-world-agents/open-world-agents}{Open World Agents}}{
+    \item Core contributor and maintainer of an open-source toolkit for recording desktop interactions, inspecting datasets, and training agents. \hrefWithoutArrow{https://github.com/open-world-agents/ocap}{ocap} uses GStreamer and GPU encoding to record the Windows desktop in sync with audio, keystrokes, mouse input, and window events.
+    \item \hrefWithoutArrow{https://open-world-agents.github.io/open-world-agents/data/technical-reference/format-guide/}{OWAMcap} links timestamped events to frames in separate video files, so researchers can search input logs without reading the video. The \hrefWithoutArrow{https://github.com/open-world-agents/owa-dataset-visualizer}{browser viewer} uses the MCAP index to jump to any timestamp and replay keystrokes and mouse actions in sync with the video.
+    \item \hrefWithoutArrow{https://github.com/open-world-agents/open-world-agents/tree/main/projects/owa-data}{owa-data} turns 300+ hours of recordings into training sequences in under an hour without decoding video. For \hrefWithoutArrow{https://github.com/worv-ai/D2E}{D2E}, we pretrained InternVL3-1B on 1,000+ hours of pseudo-labeled gameplay in $\sim$6 hours per epoch on four DGX H100 nodes.
+}
 
-        \vspace{0.10 cm}
+\projectentry{Dataset Infrastructure}{
+    \item \repo{epishelf/epishelf}{Epishelf}. A unified episode interface reads robot datasets without conversion and preserves each sensor stream's original timestamps. Built on \hrefWithoutArrow{https://github.com/epishelf/MediaRef}{MediaRef}, \hrefWithoutArrow{https://github.com/epishelf/tensorcodec}{TensorCodec}, and \hrefWithoutArrow{https://github.com/epishelf/blobpack}{blobpack}.
+    \item \hrefWithoutArrow{https://github.com/epishelf/blobpack}{\textbf{blobpack}} bundles millions of binary objects into standard ZIP archives. Each blob has its own URI and opens as a seekable file, even on object storage. On shared storage, blobpack achieved 2.2$\times$ the random-read throughput of loose files in a~40,000\mbox{-}image COCO benchmark.
+}
 
-        ICLR 2026 \href{https://worv-ai.github.io/d2e/}{[Website]}
-    \end{pubentry}
-\end{samepage}
+\projectentry{Robot Learning}{
+    \item \repo{MilkClouds/libero-in-a-minute}{libero-in-a-minute}. A 23M-parameter policy in 573 lines of code achieves 95.2\% success across all four LIBERO suites after 50 seconds of training on one H100.
+    \item \repo{MilkClouds/vla0-trl}{vla0-trl}. A minimal reproduction of VLA-0 in about 1,200 lines of code. Fine-tuning Qwen2.5-VL to predict actions as text with TRL's SFTTrainer achieves $\sim$92\% success on LIBERO without a custom architecture.
+    \item \repo{MilkClouds/awesome-vla-study}{awesome-vla-study}. A 14-week reading guide to vision-language-action models.
+}
 
-\vspace{0.2 cm}
+\newcommand{\contributions}[2]{\hrefWithoutArrow{https://github.com/search?type=pullrequests\&q=author:MilkClouds+#1}{#2}}
+\projectentry{Upstream Contributions}{
+    \item Integrated InternVL3 and SmolVLM2 into \contributions{repo:linkedin/Liger-Kernel}{Liger-Kernel} and added LayerNorm support for InternVL.
+    \item Fixed processor registration in \contributions{repo:huggingface/transformers}{Hugging Face Transformers} and distributed logging deadlocks in \contributions{org:open-mmlab}{OpenMMLab}.
+    \item Fixed a bug in \hrefWithoutArrow{https://github.com/GStreamer/gstreamer/commit/e3950502731f08fd6c20b056ddd142a0224c5a4e}{GStreamer} that stalled per-process audio capture on Windows after a pause.
+    % \item Added AV1/VP9 encoding, frame rate control, and a recording CLI to \contributions{repo:NiiightmareXD/windows-capture}{windows-capture}.
+    \item Maintainer of 12 conda-forge feedstocks, including \hrefWithoutArrow{https://github.com/conda-forge/charliecloud-feedstock}{Charliecloud}, \hrefWithoutArrow{https://github.com/conda-forge/mcap-feedstock}{MCAP}, and \hrefWithoutArrow{https://github.com/conda-forge/owa-feedstock}{Open World Agents}.
+}
 
-\begin{samepage}
-    \begin{pubentry}{
-            10th author
-        }
-        \textbf{CostNav: A Navigation Benchmark for Real-World Economic-Cost Evaluation of Physical AI Agents}
+\needspace{10\baselineskip}
+\section{Honors \& Awards}
+\newcommand{\award}[3]{%
+    \begin{onecolentry}
+        \textbf{#2}, #3\hfill\mbox{\textit{#1}}
+    \end{onecolentry}
+    \vspace{0.15 cm}
+}
+\award{Sep 2026}{Youlchon AI Young Researcher Scholarship}
+    {Nongshim Youlchon Foundation and SNU AI Institute.}
+\award{Jun 2026 – Present}{Presidential Science Scholarship (South Korea)}
+    {full tuition and stipend.}
+\award{2023, 2024}{\hrefWithoutArrow{https://qhack.ai}{QHack Coding Challenge}}
+    {3rd of 618 teams in 2024 and 4th of 793 teams in 2023.}
+\award{2023}{\hrefWithoutArrow{https://qhackathon.kr/}{Quantum Hackathon}}
+    {1st place, Minister of Science and ICT Award.}
+% Shopping user embeddings: 7,000,000 KRW. Landmark detection: 3,000,000 KRW.
+\award{2022}{\hrefWithoutArrow{https://campaign.naver.com/clova_airush/}{NAVER CLOVA AI RUSH}}
+    {2nd in user embeddings and 3rd in landmark detection.}
 
-        \vspace{0.10 cm}
+\section{Academic Service}
+\begin{onecolentry}
+    \textbf{Reviewer}, ICLR (2026)
+\end{onecolentry}
 
-        \small Haebin Seong*, Sungmin Kim*, Yongjun Cho*, ..., \textbf{Suhwan Choi}, ..., Youngjae Yu, Yunsung Lee (23 authors)
+\section{Talks \& Activities}
+\begin{twocolentry}{\textit{Sep 2026}}
+    \textbf{Beyond Powerful Brains, VLAs, and WAMs: Rethinking the Cognitive and Sensorimotor Foundations of Embodied Intelligence} \href{https://suhwanchoi.me/talks/beyond-brains.pdf}{[Slides]}
 
-        \vspace{0.10 cm}
-
-        CoRL 2026 \\
-        CVPR 2026 Workshop (ScaleBot) \href{https://worv-ai.github.io/costnav/}{[Website]} \href{https://scalebot-workshop.github.io/}{[Workshop]}
-    \end{pubentry}
-\end{samepage}
-
-\vspace{0.2 cm}
-
-\begin{samepage}
-    \begin{pubentry}{
-            4th author
-        }
-        \textbf{Revisiting Residual Connections: Orthogonal Updates for Stable and Efficient Deep Networks}
-
-        \vspace{0.10 cm}
-
-        \small Giyeong Oh, Woohyun Cho, Siyeol Kim, \textbf{Suhwan Choi}, Youngjae Yu†
-
-        \vspace{0.10 cm}
-
-        NeurIPS 2025
-    \end{pubentry}
-\end{samepage}
-
-\vspace{0.2 cm}
-
-\begin{samepage}
-    \begin{pubentry}{
-            1st author
-        }
-        \textbf{CANVAS: Commonsense-Aware Navigation System for Intuitive Human-Robot Interaction}
-
-        \vspace{0.10 cm}
-
-        \small \textbf{Suhwan Choi}*, Yongjun Cho*, Minchan Kim*, Jaeyoon Jung*, Myunchul Joe, Yubeen Park, Minseo Kim, Sungwoong Kim, Sungjae Lee, Hwiseong Park, Jiwan Chung, Youngjae Yu†
-
-        \vspace{0.10 cm}
-
-        ICRA 2025 \\
-        NeurIPS 2024 Workshop (Open-World Agents) \textcolor{red}{\textbf{(Outstanding Paper Award, 3\%)}} \href{https://worv-ai.github.io/canvas/}{[Website]}
-    \end{pubentry}
-\end{samepage}
-
-\vspace{0.2 cm}
-
-\begin{samepage}
-    \begin{pubentry}{
-            4th author
-        }
-        \textbf{ESREAL: Exploiting Semantic Reconstruction to Mitigate Hallucinations in Vision-Language Models}
-
-        \vspace{0.10 cm}
-
-        \small Minchan Kim*, Minyeong Kim*, Junik Bae*, \textbf{Suhwan Choi}, Sungkyung Kim, Buru Chang†
-
-        \vspace{0.10 cm}
-
-        ECCV 2024
-    \end{pubentry}
-\end{samepage}
-
-\section{Education}
-
-\begin{twocolentry}{
-        \textit{2021 – Present}
-    }
-    \textbf{Seoul National University}
-
-    \textit{B.S in Physics \& Computer Science and Engineering}
+    \textit{Deepest, Seoul National University}
 \end{twocolentry}
 
-
-\section{Awards}
-
-\begin{twocolentry}{
-        \textit{Sept 2026}
-    }
-    \textbf{Youlchon AI Young Researcher Scholarship}
+\vspace{0.2 cm}
+\begin{twocolentry}{\textit{Sep 2022 – 2025}}
+    \hrefWithoutArrow{https://deepest.ai/}{\textbf{Deepest, SNU Deep Learning Society}}
 \end{twocolentry}
-
-\vspace{0.10 cm}
 \begin{onecolentry}
     \begin{highlights}
-        \item Awarded by the Nongshim Youlchon Foundation through the SNU AI Institute for outstanding research in applied AI (AI+X).
+        \item Built \hrefWithoutArrow{https://github.com/pylixir-team/pylixir}{Pylixir}'s Gymnasium interface to train reinforcement learning agents on Lost Ark's Elixir minigame.
+        \item Participated in projects on neural ODEs, parallel computing, causal inference, and voice generation.
     \end{highlights}
-\end{onecolentry}
-
-\vspace{0.2 cm}
-
-\begin{twocolentry}{
-        \textit{June 2026 – Present}
-    }
-    \textbf{Presidential Science Scholarship}
-\end{twocolentry}
-
-\vspace{0.10 cm}
-\begin{onecolentry}
-    \begin{highlights}
-        \item Korea's national scholarship for top science \& engineering undergraduates, conferred in the President's name; covers full tuition plus a study stipend.
-    \end{highlights}
-\end{onecolentry}
-
-\vspace{0.2 cm}
-
-\begin{twocolentry}{
-        \textit{2023 and 2024}
-    }
-    \textbf{QHack Coding Challenge \href{https://qhack.ai}{[link]}}
-\end{twocolentry}
-
-\vspace{0.10 cm}
-\begin{onecolentry}
-    \begin{highlights}
-        \item Ranked \textbf{4th/793} teams in 2023, Ranked \textbf{3rd/618} teams in 2024.
-        \item Contest implementing quantum algorithms, quantum machine learning, quantum chemistry, and brain-teasing puzzles.
-    \end{highlights}
-\end{onecolentry}
-
-\vspace{0.2 cm}
-
-\begin{twocolentry}{
-        \textit{2023}
-    }
-    \textbf{2023 Quantum Hackathon \href{https://qhackathon.kr/}{[link]}}
-\end{twocolentry}
-
-\vspace{0.10 cm}
-\begin{onecolentry}
-    \begin{highlights}
-        \item \textbf{1st place, Minister of Science and ICT Award}
-        \item Utilizing symmetry to solve variational quantum algorithm (quantum machine learning) efficiently.
-    \end{highlights}
-\end{onecolentry}
-
-\vspace{0.2 cm}
-
-\begin{twocolentry}{
-        \textit{July 2022 – Sept 2022}
-    }
-    \textbf{NAVER CLOVA AI RUSH 2022 \href{https://campaign.naver.com/clova_airush/}{[link]}}
-\end{twocolentry}
-
-\vspace{0.10 cm}
-\begin{onecolentry}
-    \begin{highlights}
-        \item \textbf{3rd place} on Landmark Detection (3,000,000 KRW)
-        \item \textbf{2nd place} on Shopping User Embedding Extraction, Classification (7,000,000 KRW)
-    \end{highlights}
-\end{onecolentry}
-
-\section{Activities}
-
-% ========================================
-% OPEN SOURCE CONTRIBUTION RECORD
-% ========================================
-%
-% Last updated: 2026-06-08
-%
-% How to update:
-%    - List up issues and PRs in date order. During retrieval use `gh`
-%    - Listing format: (TODO) (Include title, date, status, ... and brief description)
-%    - On summary, describe statistics of contributions
-%    - For proprietary contribution, ONLY list up statistics on summary, and do not include any details.
-%    - EXCEPTION: self-authored flagship projects (e.g., vla-eval = allenai/vla-evaluation-harness +
-%      worv-ai/vla-evaluation-harness-public) are summarized as statistics only, NOT itemized -- same policy as proprietary.
-%
-% ========================================
-% DETAILED CONTRIBUTION LIST (Recent to Old):
-%
-% === 2026 (Jan - Jun) ===
-% [EXCEPTION] Self-authored / own projects -- summarized as statistics only (NOT itemized), same policy as proprietary.
-%   2026 (Jan-Jun), self-authored:
-%     - vla-eval (allenai/vla-evaluation-harness + worv-ai/vla-evaluation-harness-public): 71 PRs (53 merged)
-%     - open-world-agents/MediaRef: 15 PRs (13 merged)
-%     - open-world-agents/open-world-agents: 7 PRs (6 merged)
-%   Itemized below = external/community contributions only.
-% 2026-06-04: UT-Austin-RPL/mimicdroid-robocasa#8 - Pin mink==0.0.10 and add missing IK/data deps so GR1 + abstract replay work from a clean install (open)
-% 2026-05-31: subinium/agf#49 - fix(shell): default to PowerShell on native Windows without the wrapper (open)
-% 2026-05-28: MilkClouds/charliecloud-feedstock#1 - Rewrite recipe for v0.44 (current upstream); migrate source to GitLab (closed)
-% 2026-05-28: conda-forge/charliecloud-feedstock#24 - Rewrite recipe for v0.44 (current upstream); migrate source to GitLab (open)
-% 2026-05-22: open-world-agents/gstreamer-bundle-feedstock#15 - wasapi2src process loopback (loopback-target-pid) produces no buffers (regression in 1.28.3) (issue, open)
-% 2026-05-22: open-world-agents/gstreamer-bundle-feedstock#14 - Fix CI: run conda-build in the base environment (merged)
-% 2026-05-16: open-world-agents/gstreamer-bundle-feedstock#13 - 🚀 Update GStreamer to version 1.28.3 (merged)
-% 2026-05-14: quarto-dev/quarto-cli#14513 - Add `recursive` option to anchor listing `contents` globs to the listing directory (closed)
-% 2026-05-14: quarto-dev/quarto-cli#14512 - Listing `contents` glob silently matches files in sibling subdirectories (smart-glob `**/` prefix leaks across the project) (issue, open)
-% 2026-05-14: hletrd/JudgeKit#36 - Quality essentials — audit fix + server logger + compiler/execute split (closed)
-% 2026-05-13: hletrd/JudgeKit#35 - Quality essentials — audit fix + server logger + compiler/execute split (closed)
-% 2026-05-09: huggingface/transformers#45864 - PretrainedConfig.from_pretrained: silent default on missing config.json (issue, closed)
-% 2026-04-24: subinium/agf#22 - Add PowerShell / Windows support (merged)
-% 2026-04-14: open-world-agents/gstreamer-bundle-feedstock#11 - 🚀 Update GStreamer to version 1.28.2 (closed)
-% 2026-04-13: upstash/context7#2452 - Refresh request for /tacc/lmod (issue, closed)
-% 2026-04-09: NVIDIA/Isaac-GR00T#619 - Help reproducing SimplerEnv scores with N1.6 checkpoints (likely config mismatch) (issue, open)
-% 2026-03-31: pygobject/pygobject-stubs#273 - Install fail(try to build pygobject) only on 2.17.0 (issue, closed)
-% 2026-03-31: dexmal/dexbotic#74 - vla-evaluation-harness — cross-benchmark evaluation framework (DB-CogACT reproduced across 3 benchmarks) (issue, open)
-% 2026-03-31: DelinQu/SimplerEnv-OpenVLA#37 - Cross-benchmark VLA evaluation with dependency isolation — vla-evaluation-harness (issue, open)
-% 2026-03-27: open-world-agents/gstreamer-bundle-feedstock#10 - 🚀 Update GStreamer to version 1.28.1 (merged)
-% 2026-03-23: LimHyungTae/awesome-claudecode-paper-proofreading#3 - Proposal for adding bib verification (issue, closed)
-% 2026-03-20: MilkClouds/suhwanchoi.me#1 - Update cv (merged)
-% 2026-03-20: huggingface/lerobot#3187 - Proposal: vla-eval integration — 11+ sim benchmarks for lerobot policies (issue, open)
-% 2026-03-17: upstash/context7#2258 - Refresh request for /astral-sh/ruff (issue, closed)
-% 2026-03-17: MilkClouds/snu_downloader#5 - Migrate from Selenium scraping to Canvas REST API with hybrid video support (merged)
-% 2026-03-09: MilkClouds/make-bib#9 - Add DBLP local database with LFS and fix NeurIPS sync (merged)
-% 2026-02-23: yueen-ma/Awesome-VLA#3 - Add Awesome VLA Study to Related Repositories (merged)
-% 2026-02-23: keon/awesome-physical-ai#2 - Add Awesome VLA Study to Related Works (merged)
-% 2026-02-23: jslee02/awesome-robotics-libraries#87 - [Suggestion] Awesome VLA Study (issue, closed)
-% 2026-02-23: jonyzhang2023/awesome-embodied-vla-va-vln#33 - Add Awesome VLA Study to Related Works (merged)
-% 2026-02-23: HCPLab-SYSU/Embodied_AI_Paper_List#34 - Add Awesome VLA Study to Resources (merged)
-% 2026-02-22: MilkClouds/lazyregistry#12 - Add python 3.8 support (merged)
-% 2026-02-22: dexmal/dexbotic#62 - Replace build backend with hatchling (open)
-% 2026-02-16: MilkClouds/lazyregistry#11 - refactor: replace pydantic ValidationError with custom ImportFailedError (merged)
-% 2026-02-16: hustvl/InfiniteVL#6 - How much benefit is from cuda graph? (issue, open)
-% 2026-02-06: Orchestra-Research/AI-Research-SKILLs#18 - Open-source adoptation proposal for bibtex verify: `bibtools` (issue, open)
-% 2026-02-05: meta-pytorch/torchcodec#1223 - torchcodec decode extremely slow at large mkv file(42x slower than mp4) (issue, closed)
-% 2026-01-31: open-world-agents/gstreamer-bundle-feedstock#9 - 🚀 Update GStreamer to version 1.28.0 (merged)
-% 2026-01-29: MilkClouds/make-bib#8 - new interface (merged)
-% 2026-01-28: worv-ai/CostNav#54 - ⚡ Refactor: modularize launch.py into launcher/ and utils/ (merged)
-% 2026-01-20: MilkClouds/make-bib#7 - feat: add FAQ, improve verification comment with version (merged)
-% 2026-01-14: MilkClouds/make-bib#6 - Docs update & release v0.0.0a1 (merged)
-% 2026-01-14: MilkClouds/make-bib#5 - feat: add ICML 2022 and ICML 2025 papers to BibTeX examples (merged)
-% 2026-01-14: MilkClouds/make-bib#4 - feat: add unicode_to_latex utility for converting Unicode characters … (merged)
-% 2026-01-14: MilkClouds/make-bib#3 - refactor: Cleaner source of truth architecture (merged)
-%
-% === 2025 (Oct - Dec) ===
-% 2025-12-29: open-world-agents/open-world-agents#233 - refactor: Move visualizer to external repo and update devcontainer (merged)
-% 2025-12-27: open-world-agents/gstreamer-bundle-feedstock#8 - Update GStreamer to version 1.26.10 (open)
-% 2025-12-22: MilkClouds/smon#3 - Show job list when node is clicked (merged)
-% 2025-12-22: MilkClouds/smon#2 - Allocated CPU/Mem visualizer, code refactoring, mock command for testing (merged)
-% 2025-12-14: open-world-agents/ocap#11 - Bump gstreamer version from v1.24.11 to v1.26.6 (merged)
-% 2025-12-14: open-world-agents/open-world-agents#230 - Bump gstreamer version from v1.24.11 to v1.26.6 (merged)
-% 2025-12-13: open-world-agents/gstreamer-bundle-feedstock#5 - Update GStreamer to version 1.26.9 (merged)
-% 2025-12-13: MilkClouds/vla0-trl#1 - Fix VLA-0 Reproduction Issues: Vision ID, Dataset Statistics, and Training Config (merged)
-% 2025-12-12: open-world-agents/open-world-agents#228 - fix(visualizer): preserve folder structure for local-exported directories (merged)
-% 2025-12-12: open-world-agents/open-world-agents#227 - fix: update default host to 127.0.0.1 for local server (merged)
-% 2025-12-11: NVlabs/vla0#28 - [RELEASE] Community reimplementation using TRL SFTTrainer (issue, open)
-% 2025-12-10: NVlabs/vla0#27 - [INFO] Cause of Severe Multi-GPU Training Slowdown (Transformers v4.57.3) (issue, open)
-% 2025-12-06: NVlabs/vla0#25 - epoch/batch size mismatch on paper and codebase and mis-configured sampler on DDP (issue, closed)
-% 2025-12-05: huggingface/transformers#42645 - Processor's attribute is mis-detected for child class (issue, open)
-% 2025-12-03: open-world-agents/open-world-agents#226 - Remove overview.md and refactor readme (merged)
-% 2025-12-03: open-world-agents/open-world-agents#225 - Complete re-write of readme (merged)
-% 2025-12-03: open-world-agents/open-world-agents#224 - docs: refactor and streamline documentation (merged)
-% 2025-12-03: open-world-agents/open-world-agents#223 - refactor: owa-data README and DEMO improvements (merged)
-% 2025-11-30: open-world-agents/open-world-agents#222 - refactor: consolidate viewers - remove owa-mcap-viewer, add local file server (merged)
-% 2025-11-30: open-world-agents/open-world-agents#221 - Improve visualizer, add HF dataset hub integration (merged)
-% 2025-11-30: open-world-agents/open-world-agents#220 - Refactor OWA Dataset Viewer (merged)
-% 2025-11-30: open-world-agents/open-world-agents#219 - New dataset viewer (merged)
-% 2025-11-29: open-world-agents/open-world-agents#218 - Refactor `owa-cli` tests (merged)
-% 2025-11-29: open-world-agents/open-world-agents#216 - Refactor OWAMcap visualizer commands in `owl` and add ASS subtitle support (merged)
-% 2025-11-28: open-world-agents/open-world-agents#215 - Improve some documents (merged)
-% 2025-11-26: open-world-agents/ocap#10 - bump first-party dependencies to v0.6.4 (merged)
-% 2025-10-16: open-world-agents/open-world-agents#186 - refactor: enhance documentation validation system and add core utilities (merged)
-% 2025-10-13: open-world-agents/open-world-agents#185 - Sync from CWA (merged)
-% 2025-10-11: open-world-agents/open-world-agents#183 - Move ocap to separate repository (merged)
-% 2025-10-10: open-world-agents/open-world-agents#182 - test: add serialization tests for dataset transforms (merged)
-% 2025-10-02: open-world-agents/open-world-agents#181 - Fix FSL transform implementation (merged)
-% 2025-10-02: open-world-agents/open-world-agents#180 - Minor Improvements to mcap-owa-support (merged)
-%
-% === 2025 (Jan - Sep) ===
-% 2025-09-24: open-world-agents/open-world-agents#179 - Sync changes from proprietary to main (merged)
-% 2025-09-19: open-world-agents/open-world-agents#178 - Fix mcap convert to save subtitle in time order (merged)
-% 2025-09-17: open-world-agents/open-world-agents#177 - feat: implement keyboard uniform resampler (merged)
-% 2025-09-11: open-world-agents/open-world-agents#176 - refactor: restructure data processing pipeline modules (merged)
-% 2025-09-09: linkedin/Liger-Kernel#878 - Add InternVL3 support (merged)
-% 2025-09-04: open-world-agents/open-world-agents#175 - feat(fsl): enhance FSL dataset configuration with improved action topic management (merged)
-% 2025-09-04: open-world-agents/open-world-agents#174 - feat: CLI improvements with auto-detection and URI renaming (merged)
-% 2025-09-04: open-world-agents/open-world-agents#173 - feat: completely remove old module-based message system support (merged)
-% 2025-08-31: open-world-agents/open-world-agents#172 - fix(video): prevent infinite loops and restructure video module (merged)
-% 2025-08-28: open-world-agents/open-world-agents#171 - Implement Batch Decoding Strategies for Video Frame Processing with Performance Optimizations (merged)
-% 2025-08-24: open-world-agents/open-world-agents#166 - refactor: improve hierarchical event encoder with enhanced error handling and performance (merged)
-% 2025-08-24: open-world-agents/open-world-agents#165 - feat: improve episode tokenizer configuration and enhance documentation (merged)
-% 2025-08-20: open-world-agents/open-world-agents#163 - feat: Add comprehensive video transcoding and refactor MCAP backup utilities (merged)
-% 2025-08-19: open-world-agents/open-world-agents#162 - feat: improve episode tokenizer with enhanced decode and token control (merged)
-% 2025-08-19: open-world-agents/open-world-agents#161 - fix: resolve editable install issues in release scripts (merged)
-% 2025-08-18: open-world-agents/open-world-agents#160 - Sync main with development changes (2025-08-18) (merged)
-% 2025-08-16: open-world-agents/open-world-agents#159 - Video I/O System Overhaul, Legacy Cleanup, and API Modernization (merged)
-% 2025-08-16: open-world-agents/open-world-agents#158 - feat: dynamic batching for video decoding server (merged)
-% 2025-08-15: transformers#40206 - chore: fix typo in `find_executable_batch_size` to match new 0.9 ratio (merged)
-% 2025-08-15: open-world-agents/open-world-agents#157 - Add pytest-subtests plugin for better test organization (merged)
-% 2025-08-15: omni-us/jsonargparse#756 - Improve parameter kind handling for argument requirement determination (merged)
-% 2025-08-15: omni-us/jsonargparse#757 - Improving CLI args/option seperation logic to match expected keyword arguments behavior (issue, closed)
-% 2025-08-01: transformers#39842 - Expected behavior of `compute_result` is hard to expect and inconsistent (issue, closed)
-% 2025-07-31: lerobot#1634 - lerobot visualize_dataset huggingface space shows blank white screen (issue, open)
-% 2025-07-22: ruff#19492 - Formatter inserts trailing newline at the end of a file even when inside a `fmt: off` region (issue, open)
-% 2025-07-14: uv#14609 - Inconsistent pyproject.toml handling for `uv pip install` for `git+` and local install (issue, closed)
-% 2025-07-14: transformers#39392 - Enabling `average_tokens_across_devices` by default in Trainer (issue, closed)
-% 2025-06-14: conda-forge/staged-recipes#30330 - added owa-msgs (merged)
-% 2025-06-09: uv#13920 - `uv` can't install post-release packages. (issue, closed)
-% 2025-06-02: transformers#38521 - Error for `return_assistant_tokens_mask` in MLLM processor (issue, closed)
-% 2025-05-30: lerobot#1174 - [Question] Multi-Rate Sensor and Discrete Event Handling in `lerobot` (issue, open)
-% 2025-05-28: conda-forge/staged-recipes#30181 - add owa-gstreamer-bundle (open)
-% 2025-05-27: conda-forge/staged-recipes#30167 - Add ocap and owa (merged)
-% 2025-05-27: conda-forge/staged-recipes#30166 - add owa-cli (merged)
-% 2025-05-27: conda-forge/staged-recipes#30165 - add owa-env-desktop (merged)
-% 2025-05-27: conda-forge/staged-recipes#30164 - add owa-env-gst (merged)
-% 2025-05-27: conda-forge/staged-recipes#30162 - add mcap-owa-support (merged)
-% 2025-05-27: conda-forge/staged-recipes#30161 - added bettercam (merged)
-% 2025-05-27: conda-forge/staged-recipes#30160 - add pygobject-stubs (merged)
-% 2025-05-27: conda-forge/staged-recipes#30159 - added owa-core (merged)
-% 2025-05-27: conda-forge/staged-recipes#30158 - Add mcap (merged)
-% 2025-05-22: conda-forge/staged-recipes#30109 - Add owa - foundation multimodal desktop agent toolbox (merged)
-% 2025-05-20: maze-dataset#65 - Partially observable setting (issue, open)
-% 2025-04-29: transformers#37851 - AttentionMaskVisualizer hard-code sliding_window to 5 in transformers code. (issue, closed)
-% 2025-03-14: transformers#36713 - `return_assistant_tokens_mask` argument is blocked in `ProcessorMixin.apply_chat_template` (issue, closed)
-% 2025-03-09: pynput#634 - MacOS silent failure on Controller(and not failing in Listener) (issue, open)
-% 2025-02-07: uv#11315 - Add `conda` environment support for `--active` flag (issue, open)
-% 2025-02-01: uv#11152 - feature request: `uv install` (issue, closed)
-%
-% === 2024 ===
-% 2024-11-14: pixi-vscode#6 - Python Interpreter change not working in Windows (issue, closed)
-% 2024-08-20: visualnav-transformer#40 - I guess in deployment time obs is not given to model as 4fps (issue, open)
-% 2024-08-08: windows-capture#62 - [FEATURE ⭐] set FPS of video recording (issue, closed)
-% 2024-08-02: trl#1766 - Neftune is applied twice; in trl and transformers BOTH! (issue, closed)
-% 2024-06-24: trl#1766 - Neftune is applied twice; in trl and transformers BOTH! (issue, closed)
-% 2024-06-04: tokenizers#1544 - [BUG] Fast tokenizer does not deal with AddedTokens properly(no problem in Transformers python tokenizer impl.) (issue, closed)
-%
-% === 2023 ===
-% 2023-12-07: micromamba-releases#23 - is it intended that conda-forge is default to 'Y' in print and 'no' in install scipt? (issue, closed)
-% 2023-10-29: open_clip#722 - Tips for those who want to get the last_hidden_state (issue, closed)
-% 2023-10-26: pytorch#112173 - Weird memory leakage in /= division operator (issue, closed)
-% 2023-07-03: FastMRI_challenge#176 - train에 full-sampled k-space data가 들어있는 것이 맞을까요? (issue, open)
-% 2023-06-30: FastMRI_challenge#174 - 다른 modality의 pretrained model / dataset 사용이 가능한가요? (issue, open)
-% 2023-05-12: EasyOCR#1016 - Very strange behavior of two-number ocr (issue, open)
-%
-% === 2022 ===
-% 2022-12-19: mmdetection#9476 - Fix deadlock in distributed training (merged)
-% 2022-12-19: mmsegmentation#2398 - Fix deadlock in distributed training (merged)
-% 2022-11-15: mmdetection3d#1050 - Implement label visualization (merged)
-% 2022-09-05: btd6-ahk#55 - [Sharing] I ported main ahk script(including imagesearch) to python script! (issue, closed)
-% 2022-08-13: mmpretrain#968 - Is it normal to not applying softmax before F.cross_entropy? (issue, closed)
-% 2022-08-04: FastMRI_challenge#135 - 리더보드 갱신주기 (issue, open)
-% 2022-08-03: wandb#4047 - [CLI]: can't catch exception on torch.multiprocessing.spawn after wandb.init (issue, closed)
-%
-% Proprietary (worv-ai + MaumAI-Company, private repos): 350+ merged PRs (statistics only, no details)
-% ========================================
-
-\begin{twocolentry}{
-
-    }
-    \textbf{Open Source Projects}
-\end{twocolentry}
-
-\vspace{0.10 cm}
-\begin{onecolentry}
-    \begin{highlights}
-        \item \hrefWithoutArrow{https://github.com/allenai/vla-evaluation-harness}{\textbf{allenai/vla-evaluation-harness}} {\footnotesize\color{gray}(\faStar[regular]\,693)}: Primary author. Unified evaluation framework for VLA models across robot simulation benchmarks with 47x throughput via batch parallel evaluation, Docker-isolated benchmarks, and the largest unified VLA \hrefWithoutArrow{https://allenai.github.io/vla-evaluation-harness/leaderboard/}{leaderboard} (2,400+ models $\times$ 18 benchmarks).
-        \item \hrefWithoutArrow{https://github.com/MilkClouds/awesome-vla-study}{\textbf{MilkClouds/awesome-vla-study}} {\footnotesize\color{gray}(\faStar[regular]\,427)}: Curated reading list on VLA models, from diffusion/flow matching foundations through robot foundation model architectures to data scaling, RL fine-tuning, and world models.
-        \item \hrefWithoutArrow{https://github.com/MilkClouds/vla0-trl}{\textbf{MilkClouds/vla0-trl}} {\footnotesize\color{gray}(\faStar[regular]\,83)}: Unofficial VLA-0 reimplementation with TRL's SFTTrainer in $\sim$1,200 lines (vs 10,000+ in common VLA codebases); $\sim$92\% on LIBERO by fine-tuning Qwen2.5-VL to predict actions as text.
-        \item \hrefWithoutArrow{https://github.com/open-world-agents}{\textbf{open-world-agents}}: Core contributor and maintainer with 250+ merged PRs. Built comprehensive multimodal desktop agent framework: optimized data collection tool (\hrefWithoutArrow{https://github.com/open-world-agents/ocap}{ocap}), standardized efficient data format (\hrefWithoutArrow{https://open-world-agents.github.io/open-world-agents/data/technical-reference/format-guide/}{OWAMcap}), \hrefWithoutArrow{https://github.com/open-world-agents/owa-dataset-visualizer}{dataset visualizer}, multimedia data management/processing pipelines, agent training, and CI/CD.
-        \item Other projects are listed at \hrefWithoutArrow{https://github.com/MilkClouds\#open-source-projects}{\textbf{github.com/MilkClouds}}.
-    \end{highlights}
-\end{onecolentry}
-
-\vspace{0.2 cm}
-
-\begin{twocolentry}{
-
-    }
-    \textbf{Open Source Contributions}
-\end{twocolentry}
-
-\vspace{0.10 cm}
-\begin{onecolentry}
-    \begin{highlights}
-        \item \textbf{linkedin/Liger-Kernel} {\footnotesize\color{gray}(\faStar[regular]\,6.7k)}: Added InternVL3, SmolVLM2 support (\hrefWithoutArrow{https://github.com/linkedin/Liger-Kernel/pull/878}{\textbf{\#878}}, \hrefWithoutArrow{https://github.com/linkedin/Liger-Kernel/pull/919}{\textbf{\#919}}).
-        \item \textbf{huggingface} {\footnotesize\color{gray}(\faStar[regular]\,170k)}: Fixed multimodal processor bugs (\hrefWithoutArrow{https://github.com/huggingface/transformers/pull/41864}{\textbf{transformers\#41864}}, \hrefWithoutArrow{https://github.com/huggingface/transformers/pull/41865}{\textbf{\#41865}}, \hrefWithoutArrow{https://github.com/huggingface/transformers/pull/41871}{\textbf{\#41871}}), added ImageProcessor API (\hrefWithoutArrow{https://github.com/huggingface/transformers/pull/39603}{\textbf{\#39603}}), PeftModel warning (\hrefWithoutArrow{https://github.com/huggingface/transformers/pull/32085}{\textbf{\#32085}}), SDXL batch fix (\hrefWithoutArrow{https://github.com/huggingface/diffusers/pull/5807}{\textbf{diffusers\#5807}}).
-        \item \textbf{open-mmlab} {\footnotesize\color{gray}(\faStar[regular]\,33.1k)}: Fixed distributed training deadlocks (\hrefWithoutArrow{https://github.com/open-mmlab/mmdetection/pull/9476}{\textbf{mmdetection\#9476}}, \hrefWithoutArrow{https://github.com/open-mmlab/mmsegmentation/pull/2398}{\textbf{mmsegmentation\#2398}})
-    \end{highlights}
-\end{onecolentry}
-
-\vspace{0.2 cm}
-
-\begin{twocolentry}{
-        \textit{Sept 2022 – 2025}
-    }
-    \textbf{Deepest: SNU Deep Learning Society} \href{https://deepest.ai/}{[Website]}
-\end{twocolentry}
-
-\vspace{0.10 cm}
-\begin{onecolentry}
-    \begin{highlights}
-        \item Participated in research projects: neural ODE study, \href{https://github.com/pylixir-team/pylixir}{RL-based game solving}, parallel computing, causal inference, voice generation
-    \end{highlights}
-\end{onecolentry}
-
-% \vspace{0.2 cm}
-
-% \begin{twocolentry}{
-%         \textit{2024}
-%     }
-%     \textbf{AttentionX} \href{https://attentionx.org/}{[Website]}
-% \end{twocolentry}
-
-% \vspace{0.10 cm}
-% \begin{onecolentry}
-%     \begin{highlights}
-%         \item AI research \& startup group based in Seoul from academia and industry
-%     \end{highlights}
-% \end{onecolentry}
-
-\section{Skills}
-
-\begin{onecolentry}
-    \textbf{Programming Languages:} Highly proficient in Python; experienced with C++, Rust, HTML/CSS/JS, ...
-\end{onecolentry}
-
-\vspace{0.1 cm}
-
-\begin{onecolentry}
-    \textbf{ML/AI:} PyTorch, HuggingFace (Transformers, Diffusers, LeRobot, ...), open-mmlab libraries, ROS
-\end{onecolentry}
-
-\vspace{0.1 cm}
-
-\begin{onecolentry}
-    \textbf{Infrastructure \& DevOps:} Linux, Slurm, Docker, Ansible, Ceph, GitHub Actions CI/CD, HPC infrastructure
-\end{onecolentry}
-
-\vspace{0.1 cm}
-
-\begin{onecolentry}
-    \textbf{Languages:} Korean (Native), English
 \end{onecolentry}
 
 \end{document}
