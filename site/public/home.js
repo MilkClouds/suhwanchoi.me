@@ -1,13 +1,11 @@
 const filter = document.querySelector('.filter');
 const papers = [...document.querySelectorAll('.paper')];
-const byDate = [...papers].sort((a, b) => a.dataset.order - b.dataset.order);
 const [selected, all] = filter.querySelectorAll('button');
 all.querySelector('span').textContent = papers.length;
 
 function showPapers(showAll) {
   selected.setAttribute('aria-pressed', !showAll);
   all.setAttribute('aria-pressed', showAll);
-  document.querySelector('.papers').replaceChildren(...(showAll ? byDate : papers));
   for (const paper of papers) {
     paper.hidden = !showAll && !paper.classList.contains('selected');
   }

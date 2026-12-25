@@ -8,7 +8,7 @@
   <link rel="icon" href="images/favicon/favicon.ico">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="stylesheet.css?v=10">
-  <script defer src="home.js?v=6"></script>
+  <script defer src="home.js?v=7"></script>
   <script defer src="previews.js?v=4"></script>
 </head>
 <body id="top">
@@ -41,7 +41,72 @@
       </div>
     </div>
     <div class="papers">
-      <article class="paper selected" data-order="4">
+      <!-- Newest public release first. Selected only filters this list. -->
+      <article class="paper">
+        <a class="preview cook" href="media/cook.mp4" aria-label="Play COOK-E" data-caption="COOK-E · Simulated kitchen collaboration (1.65×)">
+          <img src="media/cook.webp" alt="A simulated human partner and a robot prepare canapés together." loading="lazy">
+        </a>
+        <div>
+          <h3><a href="https://worv-ai.github.io/COOK-E/">COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks</a></h3>
+          <p class="authors"><a href="https://jinlovespho.github.io/">Jin Hyeon Kim</a>*, <a href="https://jeonseonghu.github.io/">Seonghu Jeon</a>*, Hyunkoo Lee*, Tongmin Kim*, <a href="https://junsu-kim.com/">Junsu Kim</a>*, MinSeo Kim*, Jiwon Kang*, <a href="https://acensia.github.io/">Junhyeok Choi</a>*, <strong>Suhwan Choi*</strong>, <a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>*, Woojin Cheong*, Jaeeun Lee*, <a href="https://www.kyochul.com/">Kyochul Jang</a>, <a href="https://onground-korea.github.io/">Jisang Han</a>, <a href="https://hyeongminlee.github.io/">Hyeongmin Lee</a>, <a href="https://yukezhu.me/">Yuke Zhu</a>, <a href="https://faculty.cc.gatech.edu/~danfei/">Danfei Xu</a>, <a href="https://jiajunwu.com/">Jiajun Wu</a>, <a href="https://people.inf.ethz.ch/pomarc/">Marc Pollefeys</a>, <a href="https://sunghwanhong.github.io/">Sunghwan Hong</a>†, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a>†, <a href="https://cvlab.kaist.ac.kr/members/faculty/">Seungryong Kim</a>†, <a href="https://alohays.github.io/">Yunsung Lee</a>†</p>
+          <p class="venue">arXiv 2026</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2612.27404">paper</a>
+            <a href="https://worv-ai.github.io/COOK-E/">project</a>
+            <a href="https://github.com/worv-ai/COOK-E">code</a>
+            <a href="https://worv-ai.github.io/COOK-E/leaderboard.html">leaderboard</a>
+          </div>
+          <p class="summary">COOK-E measures team efficiency and human effort in collaborative kitchen tasks. The clip shows a simulated partner preparing canapés alongside a robot.</p>
+        </div>
+      </article>
+      <article class="paper">
+        <a class="preview collaparte" href="media/collaparte.mp4" aria-label="Play CollaParte">
+          <img src="media/collaparte.webp" alt="One arm pauses and the other tilts the pot while lifting it." loading="lazy">
+        </a>
+        <div>
+          <h3><a href="https://worv-ai.github.io/collaparte/">Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners</a></h3>
+          <p class="authors"><a href="https://hyeongminlee.github.io/">Hyeongmin Lee</a>*†, <a href="https://jeonseonghu.github.io/">Seonghu Jeon</a>*, <a href="https://sunghwanhong.github.io/">Sunghwan Hong</a>, <a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>, <strong>Suhwan Choi</strong>, <a href="https://jinlovespho.github.io/">Jin Hyeon Kim</a>, <a href="https://cvlab.kaist.ac.kr/members/faculty/">Seungryong Kim</a>†, <a href="https://alohays.github.io/">Yunsung Lee</a>†</p>
+          <p class="venue">arXiv 2026</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2612.17541">paper</a>
+            <a href="https://worv-ai.github.io/collaparte/">project</a>
+            <a href="https://github.com/worv-ai/collaparte">code</a>
+          </div>
+          <p class="summary">CollaParte shows how action-chunk leakage can cause a robot to move on before its partner is ready. Fermata reduces these premature departures.</p>
+        </div>
+      </article>
+      <article class="paper selected">
+        <a class="preview molmo" href="media/molmo.webp" aria-label="View Molmo3">
+          <img src="media/molmo.webp" alt="Molmo3 interactive 3D grounding example" loading="lazy">
+        </a>
+        <div>
+          <h3><a href="https://allenai.org/papers/molmo3">Molmo3: Unifying Visual Grounding and 3D Understanding in a Fully Open Vision-Language Model</a></h3>
+          <p class="authors"><a href="https://cdjkim.github.io/">Chris Dongjoo Kim</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>*, <a href="https://sangho-vision.github.io/">Sangho Lee</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>*, <a href="https://chrisc36.github.io/">Christopher Clark</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>*, <a href="https://heeseungyun.com/">Heeseung Yun</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>, <a href="https://jaehyeon-son.github.io/">Jaehyeon Son</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>, <strong>Suhwan Choi</strong><sup class="core" aria-label="Core contributor" role="img">♥</sup>, Yeonseok Jung<sup class="core" aria-label="Core contributor" role="img">♥</sup>, Taira Anderson<sup class="core" aria-label="Core contributor" role="img">♥</sup>, <a href="https://oddqueue.github.io/">Sangkyu Lee</a>, <a href="https://weikaih04.github.io/">Weikai Huang</a>, <a href="https://savya08.github.io/">Savya Khosla</a>, <a href="https://yueyang.ai/">Yue Yang</a>, Vincent Shao, <a href="https://j-min.io/">Jaemin Cho</a>, <a href="https://rohun-tripathi.github.io/">Rohun Tripathi</a>, <a href="https://jason718.github.io/">Zhongzheng Ren</a>, <a href="https://jaesungpark96.github.io/">Jae Sung Park</a>, Winson Han, <a href="https://faculty.cc.gatech.edu/~zk15/">Zsolt Kira</a>, <a href="https://vision.snu.ac.kr/gunhee/">Gunhee Kim</a>, <a href="https://ranjaykrishna.com/">Ranjay Krishna</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>, <a href="https://nasmith.github.io/">Noah A. Smith</a><sup class="core" aria-label="Core contributor" role="img">♥</sup></p>
+          <p class="venue">Technical report 2026 <span class="core-note">· <span class="core">♥</span> Core contributor</span></p>
+          <div class="links">
+            <a href="https://allenai.org/papers/molmo3">report</a>
+            <a href="https://allenai.org/blog/molmo3">project</a>
+          </div>
+          <p class="summary">I led a controlled comparison of backbones for vision-language-action models, helped curate Molmo3-ER, and wrote the multiple-choice questions for DoPoints.</p>
+        </div>
+      </article>
+      <article class="paper">
+        <a class="preview wm" href="media/wm.webp" aria-label="View PonderPounce-WM">
+          <img src="media/wm.webp" alt="Training a robot policy with future feature prediction" loading="lazy">
+        </a>
+        <div>
+          <h3><a href="https://worv-ai.github.io/ponderpounce-wm/">PonderPounce-WM: When Does Predicting the Future Help Context-Dependent Robot Control?</a></h3>
+          <p class="authors"><a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>, <strong>Suhwan Choi</strong>, <a href="https://alohays.github.io/">Yunsung Lee</a>†, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a>†</p>
+          <p class="venue">NeurIPS 2026 Workshop (PhysWorldAI)</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2611.26996">paper</a>
+            <a href="https://worv-ai.github.io/ponderpounce-wm/">project</a>
+          </div>
+          <p class="summary">Predicting future features during training helps robots act on past context without predicting the future at inference time.</p>
+          <!-- Future features provide auxiliary supervision. Predicted future tokens are not passed directly to the policy. -->
+        </div>
+      </article>
+      <article class="paper selected">
         <a class="preview pp" href="media/pp.mp4" aria-label="Play PonderPounce" data-caption="PonderPounce · Four RoboMME tasks at adjusted speeds">
           <img src="media/pp.webp" alt="Four RoboMME tasks. Pick three previously marked cubes, track a hidden red cube, follow a demonstrated route around four posts, and swing a green cube back and forth three times." loading="lazy">
         </a>
@@ -58,24 +123,23 @@
           <p class="summary">PonderPounce uses a multimodal model’s context window as memory. We jointly train the MLLM (System 2) and a π<sub>0.5</sub>-based controller (System 1).</p>
         </div>
       </article>
-      <article class="paper selected" data-order="7">
-        <a class="preview d2e" href="media/d2e.mp4" aria-label="Play D2E" data-caption="D2E · Desktop data and SO101 transfer (right, 4×)">
-          <img src="media/d2e.webp" alt="Desktop gameplay alongside an SO101 arm placing a blue cube in a box" loading="lazy">
+      <article class="paper">
+        <a class="preview world" href="media/world.mp4" aria-label="Play WorldCam">
+          <img src="media/world.webp" alt="Camera-controlled movement in a generated game world" loading="lazy">
         </a>
         <div>
-          <!-- Source poster: https://docs.google.com/presentation/d/1dr2vmS6PQZRJ-fEeRSksxsVWqmyoeh-CBJszkSiXLNU -->
-          <h3><a href="https://worv-ai.github.io/d2e/">D2E: Scaling Vision-Action Pretraining on Desktop Data for Transfer to Embodied AI</a></h3>
-          <p class="authors"><strong>Suhwan Choi*</strong>, <a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>*, <a href="https://haebin.world/">Haebin Seong</a>*, <a href="https://minchankim.me/">Minchan Kim</a>, Minyeong Kim, <a href="https://yongjuncho.com/">Yongjun Cho</a>, Yoonshik Kim, Yubeen Park, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a>†, <a href="https://alohays.github.io/">Yunsung Lee</a>†</p>
-          <p class="venue">ICLR 2026</p>
+          <h3><a href="https://cvlab-kaist.github.io/WorldCam/">WorldCam: Interactive Autoregressive 3D Gaming Worlds with Camera Pose as a Unifying Geometric Representation</a></h3>
+          <p class="authors"><a href="https://nam-jisu.github.io/">Jisu Nam</a>, <a href="https://yiconghong.github.io/">Yicong Hong</a>, <a href="https://paulchhuang.github.io/">Chun-Hao Paul Huang</a>, Feng Liu, <a href="https://joungbinlee.github.io/">JoungBin Lee</a>, <a href="https://rlawldud53.github.io/">Jiyoung Kim</a>, <a href="https://jinsy515.github.io/my-page/">Siyoon Jin</a>, <a href="https://alohays.github.io/">Yunsung Lee</a>, <a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>, <strong>Suhwan Choi</strong>, <a href="https://cvlab.kaist.ac.kr/members/faculty/">Seungryong Kim</a>†, <a href="https://yzhou359.github.io/">Yang Zhou</a>†</p>
+          <p class="venue">CVPR 2026 Workshop (Video World Models)</p>
           <div class="links">
-            <a href="https://arxiv.org/abs/2510.05684">paper</a>
-            <a href="https://worv-ai.github.io/d2e/">project</a>
-            <a href="posters/d2e.pdf">poster</a>
+            <a href="https://arxiv.org/abs/2603.16871">paper</a>
+            <a href="https://cvlab-kaist.github.io/WorldCam/">project</a>
+            <a href="https://videoworldmodel-workshop.github.io/">workshop</a>
           </div>
-          <p class="summary">Vision-action pretraining on desktop gameplay transfers to robotic manipulation and navigation. The best results for each task reached <b>96.6% on LIBERO</b> and <b>83.3% on CANVAS</b>.</p>
+          <p class="summary">WorldCam uses camera pose to translate player actions into precise viewpoint changes while maintaining 3D consistency over long sequences.</p>
         </div>
       </article>
-      <article class="paper selected" data-order="6">
+      <article class="paper selected">
         <a class="preview eval" href="media/eval.webp" aria-label="View vla-eval" data-caption="vla-eval · Figure 1 from the paper">
           <img src="media/eval-overview.svg" alt="A common interface connects multiple models to multiple benchmarks." loading="lazy">
         </a>
@@ -93,22 +157,56 @@
           <p class="summary">A shared interface lets each model run across benchmarks with a single integration.</p>
         </div>
       </article>
-      <article class="paper selected" data-order="2">
-        <a class="preview molmo" href="media/molmo.webp" aria-label="View Molmo3">
-          <img src="media/molmo.webp" alt="Molmo3 interactive 3D grounding example" loading="lazy">
+      <article class="paper">
+        <a class="preview cost" href="media/cost.mp4" aria-label="Play CostNav" data-caption="CostNav · Cargo and street views (3×)">
+          <img src="media/cost.webp" alt="A simulated delivery robot tips over and spills its cargo." loading="lazy">
         </a>
         <div>
-          <h3><a href="https://allenai.org/papers/molmo3">Molmo3: Unifying Visual Grounding and 3D Understanding in a Fully Open Vision-Language Model</a></h3>
-          <p class="authors"><a href="https://cdjkim.github.io/">Chris Dongjoo Kim</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>*, <a href="https://sangho-vision.github.io/">Sangho Lee</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>*, <a href="https://chrisc36.github.io/">Christopher Clark</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>*, <a href="https://heeseungyun.com/">Heeseung Yun</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>, <a href="https://jaehyeon-son.github.io/">Jaehyeon Son</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>, <strong>Suhwan Choi</strong><sup class="core" aria-label="Core contributor" role="img">♥</sup>, Yeonseok Jung<sup class="core" aria-label="Core contributor" role="img">♥</sup>, Taira Anderson<sup class="core" aria-label="Core contributor" role="img">♥</sup>, <a href="https://oddqueue.github.io/">Sangkyu Lee</a>, <a href="https://weikaih04.github.io/">Weikai Huang</a>, <a href="https://savya08.github.io/">Savya Khosla</a>, <a href="https://yueyang.ai/">Yue Yang</a>, Vincent Shao, <a href="https://j-min.io/">Jaemin Cho</a>, <a href="https://rohun-tripathi.github.io/">Rohun Tripathi</a>, <a href="https://jason718.github.io/">Zhongzheng Ren</a>, <a href="https://jaesungpark96.github.io/">Jae Sung Park</a>, Winson Han, <a href="https://faculty.cc.gatech.edu/~zk15/">Zsolt Kira</a>, <a href="https://vision.snu.ac.kr/gunhee/">Gunhee Kim</a>, <a href="https://ranjaykrishna.com/">Ranjay Krishna</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>, <a href="https://nasmith.github.io/">Noah A. Smith</a><sup class="core" aria-label="Core contributor" role="img">♥</sup></p>
-          <p class="venue">Technical report 2026 <span class="core-note">· <span class="core">♥</span> Core contributor</span></p>
+          <h3><a href="https://worv-ai.github.io/costnav/">CostNav: A Navigation Benchmark for Real-World Economic-Cost Evaluation of Physical AI Agents</a></h3>
+          <p class="authors"><a href="https://haebin.world/">Haebin Seong</a>*, Sungmin Kim*, <a href="https://yongjuncho.com/">Yongjun Cho</a>*, Myunchul Joe, <a href="https://posgnu.github.io/">Geunwoo Kim</a>, Yubeen Park, Sunhoo Kim, Samwoo Seong, Yoonshik Kim, <strong>Suhwan Choi</strong>, <a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>, Jiyong Youn, Jinmyung Kwak, Sunghee Ahn, Jaemin Lee, Younggil Do, Seungyeop Yi, Woojin Cheong, Minhyeok Oh, <a href="https://minchankim.me/">Minchan Kim</a>, <a href="https://erjui.github.io/">Seongjae Kang</a>, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a>†, <a href="https://alohays.github.io/">Yunsung Lee</a>†</p>
+          <p class="venue">CoRL 2026</p>
+          <small>Also at CVPR 2026 ScaleBot Workshop</small>
           <div class="links">
-            <a href="https://allenai.org/papers/molmo3">report</a>
-            <a href="https://allenai.org/blog/molmo3">project</a>
+            <a href="https://arxiv.org/abs/2511.20216">paper</a>
+            <a href="https://worv-ai.github.io/costnav/">project</a>
+            <a href="https://github.com/worv-ai/CostNav">code</a>
+            <a href="https://scalebot-workshop.github.io/">workshop</a>
           </div>
-          <p class="summary">I led a controlled comparison of backbones for vision-language-action models, helped curate Molmo3-ER, and wrote the multiple-choice questions for DoPoints.</p>
+          <p class="summary">How much does a failed delivery cost? CostNav simulates failures such as spilled cargo and measures their impact on revenue.</p>
         </div>
       </article>
-      <article class="paper selected" data-order="10">
+      <article class="paper selected">
+        <a class="preview d2e" href="media/d2e.mp4" aria-label="Play D2E" data-caption="D2E · Desktop data and SO101 transfer (right, 4×)">
+          <img src="media/d2e.webp" alt="Desktop gameplay alongside an SO101 arm placing a blue cube in a box" loading="lazy">
+        </a>
+        <div>
+          <!-- Source poster: https://docs.google.com/presentation/d/1dr2vmS6PQZRJ-fEeRSksxsVWqmyoeh-CBJszkSiXLNU -->
+          <h3><a href="https://worv-ai.github.io/d2e/">D2E: Scaling Vision-Action Pretraining on Desktop Data for Transfer to Embodied AI</a></h3>
+          <p class="authors"><strong>Suhwan Choi*</strong>, <a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>*, <a href="https://haebin.world/">Haebin Seong</a>*, <a href="https://minchankim.me/">Minchan Kim</a>, Minyeong Kim, <a href="https://yongjuncho.com/">Yongjun Cho</a>, Yoonshik Kim, Yubeen Park, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a>†, <a href="https://alohays.github.io/">Yunsung Lee</a>†</p>
+          <p class="venue">ICLR 2026</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2510.05684">paper</a>
+            <a href="https://worv-ai.github.io/d2e/">project</a>
+            <a href="posters/d2e.pdf">poster</a>
+          </div>
+          <p class="summary">Vision-action pretraining on desktop gameplay transfers to robotic manipulation and navigation. The best results for each task reached <b>96.6% on LIBERO</b> and <b>83.3% on CANVAS</b>.</p>
+        </div>
+      </article>
+      <article class="paper">
+        <a class="preview orthogonal" href="media/orthogonal.webp" aria-label="View Orthogonal updates">
+          <img src="media/orthogonal.webp" alt="Orthogonal residual updates" loading="lazy">
+        </a>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2505.11881">Revisiting Residual Connections: Orthogonal Updates for Stable and Efficient Deep Networks</a></h3>
+          <p class="authors">Giyeong Oh, Woohyun Cho, Siyeol Kim, <strong>Suhwan Choi</strong>, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a>†</p>
+          <p class="venue">NeurIPS 2025</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2505.11881">paper</a>
+          </div>
+          <p class="summary">We study how constraining residual updates to be orthogonal improves training stability and efficiency.</p>
+        </div>
+      </article>
+      <article class="paper selected">
         <a class="preview canvas" href="media/canvas.mp4" aria-label="Play CANVAS" data-caption="CANVAS · Crosswalk in simulation (5.2×)">
           <img src="media/canvas.webp" alt="The simulated agent takes the crosswalk despite a misleading route sketch." loading="lazy">
         </a>
@@ -127,104 +225,7 @@
           <p class="summary">CANVAS interprets navigation instructions in context. Here it takes the crosswalk even though the user’s sketch leads elsewhere.</p>
         </div>
       </article>
-      <article class="paper" data-order="0">
-        <a class="preview cook" href="media/cook.mp4" aria-label="Play COOK-E" data-caption="COOK-E · Simulated kitchen collaboration (1.65×)">
-          <img src="media/cook.webp" alt="A simulated human partner and a robot prepare canapés together." loading="lazy">
-        </a>
-        <div>
-          <h3><a href="https://worv-ai.github.io/COOK-E/">COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks</a></h3>
-          <p class="authors"><a href="https://jinlovespho.github.io/">Jin Hyeon Kim</a>*, <a href="https://jeonseonghu.github.io/">Seonghu Jeon</a>*, Hyunkoo Lee*, Tongmin Kim*, <a href="https://junsu-kim.com/">Junsu Kim</a>*, MinSeo Kim*, Jiwon Kang*, <a href="https://acensia.github.io/">Junhyeok Choi</a>*, <strong>Suhwan Choi*</strong>, <a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>*, Woojin Cheong*, Jaeeun Lee*, <a href="https://www.kyochul.com/">Kyochul Jang</a>, <a href="https://onground-korea.github.io/">Jisang Han</a>, <a href="https://hyeongminlee.github.io/">Hyeongmin Lee</a>, <a href="https://yukezhu.me/">Yuke Zhu</a>, <a href="https://faculty.cc.gatech.edu/~danfei/">Danfei Xu</a>, <a href="https://jiajunwu.com/">Jiajun Wu</a>, <a href="https://people.inf.ethz.ch/pomarc/">Marc Pollefeys</a>, <a href="https://sunghwanhong.github.io/">Sunghwan Hong</a>†, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a>†, <a href="https://cvlab.kaist.ac.kr/members/faculty/">Seungryong Kim</a>†, <a href="https://alohays.github.io/">Yunsung Lee</a>†</p>
-          <p class="venue">arXiv 2026</p>
-          <div class="links">
-            <a href="https://arxiv.org/abs/2612.27404">paper</a>
-            <a href="https://worv-ai.github.io/COOK-E/">project</a>
-            <a href="https://github.com/worv-ai/COOK-E">code</a>
-            <a href="https://worv-ai.github.io/COOK-E/leaderboard.html">leaderboard</a>
-          </div>
-          <p class="summary">COOK-E measures team efficiency and human effort in collaborative kitchen tasks. The clip shows a simulated partner preparing canapés alongside a robot.</p>
-        </div>
-      </article>
-      <article class="paper" data-order="1">
-        <a class="preview collaparte" href="media/collaparte.mp4" aria-label="Play CollaParte">
-          <img src="media/collaparte.webp" alt="One arm pauses and the other tilts the pot while lifting it." loading="lazy">
-        </a>
-        <div>
-          <h3><a href="https://worv-ai.github.io/collaparte/">Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners</a></h3>
-          <p class="authors"><a href="https://hyeongminlee.github.io/">Hyeongmin Lee</a>*†, <a href="https://jeonseonghu.github.io/">Seonghu Jeon</a>*, <a href="https://sunghwanhong.github.io/">Sunghwan Hong</a>, <a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>, <strong>Suhwan Choi</strong>, <a href="https://jinlovespho.github.io/">Jin Hyeon Kim</a>, <a href="https://cvlab.kaist.ac.kr/members/faculty/">Seungryong Kim</a>†, <a href="https://alohays.github.io/">Yunsung Lee</a>†</p>
-          <p class="venue">arXiv 2026</p>
-          <div class="links">
-            <a href="https://arxiv.org/abs/2612.17541">paper</a>
-            <a href="https://worv-ai.github.io/collaparte/">project</a>
-            <a href="https://github.com/worv-ai/collaparte">code</a>
-          </div>
-          <p class="summary">CollaParte shows how action-chunk leakage can cause a robot to move on before its partner is ready. Fermata reduces these premature departures.</p>
-        </div>
-      </article>
-      <article class="paper" data-order="3">
-        <a class="preview wm" href="media/wm.webp" aria-label="View PonderPounce-WM">
-          <img src="media/wm.webp" alt="Training a robot policy with future feature prediction" loading="lazy">
-        </a>
-        <div>
-          <h3><a href="https://worv-ai.github.io/ponderpounce-wm/">PonderPounce-WM: When Does Predicting the Future Help Context-Dependent Robot Control?</a></h3>
-          <p class="authors"><a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>, <strong>Suhwan Choi</strong>, <a href="https://alohays.github.io/">Yunsung Lee</a>†, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a>†</p>
-          <p class="venue">NeurIPS 2026 Workshop (PhysWorldAI)</p>
-          <div class="links">
-            <a href="https://arxiv.org/abs/2611.26996">paper</a>
-            <a href="https://worv-ai.github.io/ponderpounce-wm/">project</a>
-          </div>
-          <p class="summary">Predicting future features during training helps robots act on past context without predicting the future at inference time.</p>
-          <!-- Future features provide auxiliary supervision. Predicted future tokens are not passed directly to the policy. -->
-        </div>
-      </article>
-      <article class="paper" data-order="5">
-        <a class="preview world" href="media/world.mp4" aria-label="Play WorldCam">
-          <img src="media/world.webp" alt="Camera-controlled movement in a generated game world" loading="lazy">
-        </a>
-        <div>
-          <h3><a href="https://cvlab-kaist.github.io/WorldCam/">WorldCam: Interactive Autoregressive 3D Gaming Worlds with Camera Pose as a Unifying Geometric Representation</a></h3>
-          <p class="authors"><a href="https://nam-jisu.github.io/">Jisu Nam</a>, <a href="https://yiconghong.github.io/">Yicong Hong</a>, <a href="https://paulchhuang.github.io/">Chun-Hao Paul Huang</a>, Feng Liu, <a href="https://joungbinlee.github.io/">JoungBin Lee</a>, <a href="https://rlawldud53.github.io/">Jiyoung Kim</a>, <a href="https://jinsy515.github.io/my-page/">Siyoon Jin</a>, <a href="https://alohays.github.io/">Yunsung Lee</a>, <a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>, <strong>Suhwan Choi</strong>, <a href="https://cvlab.kaist.ac.kr/members/faculty/">Seungryong Kim</a>†, <a href="https://yzhou359.github.io/">Yang Zhou</a>†</p>
-          <p class="venue">CVPR 2026 Workshop (Video World Models)</p>
-          <div class="links">
-            <a href="https://arxiv.org/abs/2603.16871">paper</a>
-            <a href="https://cvlab-kaist.github.io/WorldCam/">project</a>
-            <a href="https://videoworldmodel-workshop.github.io/">workshop</a>
-          </div>
-          <p class="summary">WorldCam uses camera pose to translate player actions into precise viewpoint changes while maintaining 3D consistency over long sequences.</p>
-        </div>
-      </article>
-      <article class="paper" data-order="8">
-        <a class="preview cost" href="media/cost.mp4" aria-label="Play CostNav" data-caption="CostNav · Cargo and street views (3×)">
-          <img src="media/cost.webp" alt="A simulated delivery robot tips over and spills its cargo." loading="lazy">
-        </a>
-        <div>
-          <h3><a href="https://worv-ai.github.io/costnav/">CostNav: A Navigation Benchmark for Real-World Economic-Cost Evaluation of Physical AI Agents</a></h3>
-          <p class="authors"><a href="https://haebin.world/">Haebin Seong</a>*, Sungmin Kim*, <a href="https://yongjuncho.com/">Yongjun Cho</a>*, Myunchul Joe, <a href="https://posgnu.github.io/">Geunwoo Kim</a>, Yubeen Park, Sunhoo Kim, Samwoo Seong, Yoonshik Kim, <strong>Suhwan Choi</strong>, <a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>, Jiyong Youn, Jinmyung Kwak, Sunghee Ahn, Jaemin Lee, Younggil Do, Seungyeop Yi, Woojin Cheong, Minhyeok Oh, <a href="https://minchankim.me/">Minchan Kim</a>, <a href="https://erjui.github.io/">Seongjae Kang</a>, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a>†, <a href="https://alohays.github.io/">Yunsung Lee</a>†</p>
-          <p class="venue">CoRL 2026</p>
-          <small>Also at CVPR 2026 ScaleBot Workshop</small>
-          <div class="links">
-            <a href="https://arxiv.org/abs/2511.20216">paper</a>
-            <a href="https://worv-ai.github.io/costnav/">project</a>
-            <a href="https://github.com/worv-ai/CostNav">code</a>
-            <a href="https://scalebot-workshop.github.io/">workshop</a>
-          </div>
-          <p class="summary">How much does a failed delivery cost? CostNav simulates failures such as spilled cargo and measures their impact on revenue.</p>
-        </div>
-      </article>
-      <article class="paper" data-order="9">
-        <a class="preview orthogonal" href="media/orthogonal.webp" aria-label="View Orthogonal updates">
-          <img src="media/orthogonal.webp" alt="Orthogonal residual updates" loading="lazy">
-        </a>
-        <div>
-          <h3><a href="https://arxiv.org/abs/2505.11881">Revisiting Residual Connections: Orthogonal Updates for Stable and Efficient Deep Networks</a></h3>
-          <p class="authors">Giyeong Oh, Woohyun Cho, Siyeol Kim, <strong>Suhwan Choi</strong>, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a>†</p>
-          <p class="venue">NeurIPS 2025</p>
-          <div class="links">
-            <a href="https://arxiv.org/abs/2505.11881">paper</a>
-          </div>
-          <p class="summary">We study how constraining residual updates to be orthogonal improves training stability and efficiency.</p>
-        </div>
-      </article>
-      <article class="paper" data-order="11">
+      <article class="paper">
         <a class="preview esreal" href="media/esreal.webp" aria-label="View ESREAL">
           <img src="media/esreal.webp" alt="Semantic reconstruction for visual grounding" loading="lazy">
         </a>
