@@ -44,8 +44,6 @@
     \usepackage{lmodern}
 \fi
 
-\usepackage{etoolbox} % for patchcmd and AtBeginEnvironment
-
 % Some settings:
 \AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
 \pagestyle{empty} % no header or footer
@@ -143,7 +141,7 @@
         \LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm},
         \LenToUnit{\paperheight-1.0 cm}
     ){\vtop{{\null}\makebox[0pt][c]{
-        \small\color{gray}\textit{Last updated in 2026.12.25}\hspace{\widthof{Last updated in 2026.12.25}}
+        \small\color{gray}\textit{Last updated in 2026.09.21}\hspace{\widthof{Last updated in 2026.09.21}}
     }}}%
   }%
 }%
@@ -166,30 +164,26 @@
 \begin{header}
     \textbf{\fontsize{24 pt}{24 pt}\selectfont Suhwan Choi}
 
-    \vspace{0.18 cm}
+    \vspace{0.3 cm}
 
     \normalsize
     \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Seoul, South Korea}%
-    \kern 0.12 cm%
+    \kern 0.25 cm%
     \AND%
-    \kern 0.12 cm%
+    \kern 0.25 cm%
     \mbox{\hrefWithoutArrow{mailto:milkclouds00@gmail.com}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}milkclouds00@gmail.com}}%
-    \kern 0.12 cm%
+    \kern 0.25 cm%
     \AND%
-    \kern 0.12 cm%
-    \mbox{\hrefWithoutArrow{https://www.linkedin.com/in/suhwan-choi-5a0461204/}{\color{black}{\footnotesize\faLinkedin}\hspace*{0.13cm}LinkedIn}}%
-    \kern 0.12 cm%
+    \kern 0.25 cm%
+    \mbox{\hrefWithoutArrow{https://www.linkedin.com/in/suhwan-choi-5a0461204/}{\color{black}{\footnotesize\faLinkedin}\hspace*{0.13cm}Suhwan Choi}}%
+    \kern 0.25 cm%
     \AND%
-    \kern 0.12 cm%
+    \kern 0.25 cm%
     \mbox{\hrefWithoutArrow{https://suhwanchoi.me}{\color{black}{\footnotesize\faLink}\hspace*{0.13cm}suhwanchoi.me}}%
-    \kern 0.12 cm%
+    \kern 0.25 cm%
     \AND%
-    \kern 0.12 cm%
+    \kern 0.25 cm%
     \mbox{\hrefWithoutArrow{https://github.com/MilkClouds}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}milkclouds}}%
-    \kern 0.12 cm%
-    \AND%
-    \kern 0.12 cm%
-    \mbox{\hrefWithoutArrow{https://scholar.google.com/citations?user=MpNWR7MAAAAJ}{\color{black}{\footnotesize\faGraduationCap}\hspace*{0.13cm}Google Scholar}}%
 \end{header}
 
 \vspace{0.3 cm - 0.3 cm}
@@ -197,8 +191,8 @@
 \section{Summary}
 
 \begin{onecolentry}
-    Principal Researcher at Maum.ai and an undergraduate studying Physics and Computer Science at Seoul National University.
-    My research focuses on embodied intelligence, multimodal foundation models, and scalable methods for robot learning and evaluation.
+    I am an undergraduate student majoring in Physics and Computer Science at Seoul National University.
+    My main area of interest is approximating and imitating human behavior and intelligence in multmodal modalities, utilizing end-to-end architectures and scalable training suites.
 \end{onecolentry}
 
 \section{Experience}
@@ -206,17 +200,18 @@
 \begin{twocolentry}{
         \textit{Feb 2024 – Present}
     }
-    \textbf{Maum.ai}
+    \textbf{Principal Researcher}
     \\
-    \textit{Principal Researcher (since Feb 2025)}
+    \textit{Maum.ai}
 \end{twocolentry}
 
 \vspace{0.10 cm}
 \begin{onecolentry}
     \begin{highlights}
-        \item Founded the autonomous robotics research division as its first researcher and grew it to 10 researchers.
-        \item Led research on vision-action pretraining, robot learning, and embodied AI.
-        \item Led construction of a 96-H100, 12-node Slurm-based DGX cluster. \href{https://worv.ghost.io/core-construction/}{[Blog]}
+        \item Founded autonomous robotics research division as the first researcher, leading strategic decisions and team expansion to 10 researchers.
+        \item Contributed as first author to majority of research projects in robotic navigation and embodied ai.
+        \item Led CORE: Slurm-based DGX Cluster construction project (96 H100 GPUs, 12 nodes). \href{https://worv.ghost.io/core-construction/}{[Blog]}
+        \item \mbox{Implemented company-wide Notion workspace enhancing productivity, streamlining workflows.} \href{https://milkclouds.notion.site/DBs-template-1816b908318e809e9f93ecbfe7d4ca86}{[Template]}
     \end{highlights}
 \end{onecolentry}
 
@@ -233,110 +228,154 @@
 \vspace{0.10 cm}
 \begin{onecolentry}
     \begin{highlights}
-        \item Developed diffusion-based personalized profile image generation conditioned on text and a reference face.
+        \item Worked on diffusion-based personalized profile image generation for real-world applications. The output images were conditioned not only on prompts but also on the face in the input image.
     \end{highlights}
 \end{onecolentry}
 
 \section{Selected Publications}
 
-{\small * Equal contribution; † corresponding author. See also: \href{https://scholar.google.com/citations?user=MpNWR7MAAAAJ}{Google Scholar}.}
-
 \begin{samepage}
-    \begin{onecolentry}
-        \textbf{COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks}\\
-        {\small Jin Hyeon Kim*, Seonghu Jeon*, ..., \textbf{Suhwan Choi}*, ..., Yunsung Lee† (23 authors)}\\
-        {\small arXiv 2026 \href{https://arxiv.org/abs/2612.27404}{[arXiv]} \href{https://worv-ai.github.io/COOK-E/}{[Website]} \quad \textit{Equal contribution}}
-    \end{onecolentry}
+    \begin{pubentry}{
+            1st author
+        }
+        \textbf{PonderPounce: A Pretrained MLLM as an Episode Context Engine for Robot Control}
+
+        \vspace{0.10 cm}
+
+        \small \textbf{Suhwan Choi}*, Jaeyoon Jung*, Sungkyung Kim, Yunsung Lee†, Youngjae Yu†
+
+        \vspace{0.10 cm}
+
+        arXiv 2026 (under review) \href{https://arxiv.org/abs/2608.24115}{[arXiv]} \href{https://worv-ai.github.io/ponderpounce/}{[Website]}
+    \end{pubentry}
 \end{samepage}
-\par\penalty0\vspace{0.07 cm}
+
+\vspace{0.2 cm}
+
+% \begin{samepage}
+%     \begin{pubentry}{
+%             10th author
+%         }
+%         \textbf{WorldCam: Interactive Autoregressive 3D Gaming Worlds with Camera Pose as a Unifying Geometric Representation}
+%
+%         \vspace{0.10 cm}
+%
+%         \small Jisu Nam, Yicong Hong, Chun-Hao Paul Huang, Feng Liu, JoungBin Lee, Jiyoung Kim, Siyoon Jin, Yunsung Lee, Jaeyoon Jung, \textbf{Suhwan Choi}, Seungryong Kim†, Yang Zhou†
+%
+%         \vspace{0.10 cm}
+%
+%         CVPR 2026 Workshop (Video World Models) \href{https://cvlab-kaist.github.io/WorldCam/}{[Website]} \href{https://videoworldmodel-workshop.github.io/}{[Workshop]}
+%     \end{pubentry}
+% \end{samepage}
+
+% \vspace{0.2 cm}
 
 \begin{samepage}
-    \begin{onecolentry}
-        \textbf{Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners}\\
-        {\small Hyeongmin Lee*†, Seonghu Jeon*, Sunghwan Hong, Jaeyoon Jung, \textbf{Suhwan Choi}, Jin Hyeon Kim, Seungryong Kim†, Yunsung Lee†}\\
-        {\small arXiv 2026 \href{https://arxiv.org/abs/2612.17541}{[arXiv]} \href{https://worv-ai.github.io/collaparte/}{[Website]} \quad \textit{Co-author}}
-    \end{onecolentry}
+    \begin{pubentry}{
+            1st author
+        }
+        \textbf{vla-eval: A Unified Evaluation Harness for Vision-Language-Action Models}
+
+        \vspace{0.10 cm}
+
+        \small \textbf{Suhwan Choi}, Yunsung Lee, Yubeen Park, Chris Dongjoo Kim, Ranjay Krishna, Dieter Fox, Youngjae Yu
+
+        \vspace{0.10 cm}
+
+        ICRA 2026 Workshop (VLA Pipelines for Real Robots) \href{https://github.com/allenai/vla-evaluation-harness}{[Code]} \href{https://icra2026vlapipeline.github.io/}{[Workshop]}
+    \end{pubentry}
 \end{samepage}
-\par\penalty0\vspace{0.07 cm}
+
+\vspace{0.2 cm}
 
 \begin{samepage}
-    \begin{onecolentry}
-        \textbf{Molmo3: Unifying Visual Grounding and 3D Understanding in a Fully Open Vision-Language Model}\\
-        {\small Chris Dongjoo Kim*, Sangho Lee*, Christopher Clark*, Heeseung Yun, Jaehyeon Son, \textbf{Suhwan Choi}, et al.}\\
-        {\small Technical report, 2026 \href{https://allenai.org/papers/molmo3}{[Report]} (led controlled VLA backbone comparisons) \quad \textit{Core contributor}}
-    \end{onecolentry}
+    \begin{pubentry}{
+            1st author
+        }
+        \textbf{D2E: Scaling Vision-Action Pretraining on Desktop Data for Transfer to Embodied AI}
+
+        \vspace{0.10 cm}
+
+        \small \textbf{Suhwan Choi}*, Jaeyoon Jung*, Haebin Seong*, Minchan Kim, Minyeong Kim, Yongjun Cho, Yoonshik Kim, Yubeen Park, Youngjae Yu†, Yunsung Lee†
+
+        \vspace{0.10 cm}
+
+        ICLR 2026 \href{https://worv-ai.github.io/d2e/}{[Website]}
+    \end{pubentry}
 \end{samepage}
-\par\penalty0\vspace{0.07 cm}
+
+\vspace{0.2 cm}
 
 \begin{samepage}
-    \begin{onecolentry}
-        \textbf{PonderPounce-WM: When Does Predicting the Future Help Context-Dependent Robot Control?}\\
-        {\small Jaeyoon Jung, \textbf{Suhwan Choi}, Yunsung Lee†, Youngjae Yu†}\\
-        {\small NeurIPS 2026 Workshop (PhysWorldAI) \href{https://arxiv.org/abs/2611.26996}{[arXiv]} \href{https://worv-ai.github.io/ponderpounce-wm/}{[Website]} \quad \textit{Co-author}}
-    \end{onecolentry}
+    \begin{pubentry}{
+            10th author
+        }
+        \textbf{CostNav: A Navigation Benchmark for Real-World Economic-Cost Evaluation of Physical AI Agents}
+
+        \vspace{0.10 cm}
+
+        \small Haebin Seong*, Sungmin Kim*, Yongjun Cho*, ..., \textbf{Suhwan Choi}, ..., Youngjae Yu, Yunsung Lee (23 authors)
+
+        \vspace{0.10 cm}
+
+        CoRL 2026 \\
+        CVPR 2026 Workshop (ScaleBot) \href{https://worv-ai.github.io/costnav/}{[Website]} \href{https://scalebot-workshop.github.io/}{[Workshop]}
+    \end{pubentry}
 \end{samepage}
-\par\penalty0\vspace{0.07 cm}
+
+\vspace{0.2 cm}
 
 \begin{samepage}
-    \begin{onecolentry}
-        \textbf{PonderPounce: A Pretrained MLLM as an Episode Context Engine for Robot Control}\\
-        {\small \textbf{Suhwan Choi}*, Jaeyoon Jung*, Sungkyung Kim, Yunsung Lee†, Youngjae Yu†}\\
-        {\small NeurIPS 2026 Workshop (Robot Learning) \href{https://arxiv.org/abs/2608.24115}{[arXiv]} \href{https://worv-ai.github.io/ponderpounce/}{[Website]} \quad \textit{Co-first author}}
-    \end{onecolentry}
+    \begin{pubentry}{
+            4th author
+        }
+        \textbf{Revisiting Residual Connections: Orthogonal Updates for Stable and Efficient Deep Networks}
+
+        \vspace{0.10 cm}
+
+        \small Giyeong Oh, Woohyun Cho, Siyeol Kim, \textbf{Suhwan Choi}, Youngjae Yu†
+
+        \vspace{0.10 cm}
+
+        NeurIPS 2025
+    \end{pubentry}
 \end{samepage}
-\par\penalty0\vspace{0.07 cm}
+
+\vspace{0.2 cm}
 
 \begin{samepage}
-    \begin{onecolentry}
-        \textbf{vla-eval: A Unified Evaluation Harness for Vision-Language-Action Models}\\
-        {\small \textbf{Suhwan Choi}, Yunsung Lee, Yubeen Park, Chris Dongjoo Kim, Ranjay Krishna, Dieter Fox, Youngjae Yu}\\
-        {\small ICRA 2026 Workshop (VLA Pipelines for Real Robots) \href{https://arxiv.org/abs/2603.13966}{[arXiv]} \href{https://github.com/allenai/vla-evaluation-harness}{[Code]} \quad \textit{First author}}
-    \end{onecolentry}
+    \begin{pubentry}{
+            1st author
+        }
+        \textbf{CANVAS: Commonsense-Aware Navigation System for Intuitive Human-Robot Interaction}
+
+        \vspace{0.10 cm}
+
+        \small \textbf{Suhwan Choi}*, Yongjun Cho*, Minchan Kim*, Jaeyoon Jung*, Myunchul Joe, Yubeen Park, Minseo Kim, Sungwoong Kim, Sungjae Lee, Hwiseong Park, Jiwan Chung, Youngjae Yu†
+
+        \vspace{0.10 cm}
+
+        ICRA 2025 \\
+        NeurIPS 2024 Workshop (Open-World Agents) \textcolor{red}{\textbf{(Outstanding Paper Award, 3\%)}} \href{https://worv-ai.github.io/canvas/}{[Website]}
+    \end{pubentry}
 \end{samepage}
-\par\penalty0\vspace{0.07 cm}
+
+\vspace{0.2 cm}
 
 \begin{samepage}
-    \begin{onecolentry}
-        \textbf{D2E: Scaling Vision-Action Pretraining on Desktop Data for Transfer to Embodied AI}\\
-        {\small \textbf{Suhwan Choi}*, Jaeyoon Jung*, Haebin Seong*, Minchan Kim, Minyeong Kim, Yongjun Cho, Yoonshik Kim, Yubeen Park, Youngjae Yu†, Yunsung Lee†}\\
-        {\small ICLR 2026 \href{https://arxiv.org/abs/2510.05684}{[arXiv]} \href{https://worv-ai.github.io/d2e/}{[Website]} \quad \textit{Co-first author}}
-    \end{onecolentry}
-\end{samepage}
-\par\penalty0\vspace{0.07 cm}
+    \begin{pubentry}{
+            4th author
+        }
+        \textbf{ESREAL: Exploiting Semantic Reconstruction to Mitigate Hallucinations in Vision-Language Models}
 
-\begin{samepage}
-    \begin{onecolentry}
-        \textbf{CostNav: A Navigation Benchmark for Real-World Economic-Cost Evaluation of Physical AI Agents}\\
-        {\small Haebin Seong*, Sungmin Kim*, Yongjun Cho*, ..., \textbf{Suhwan Choi}, ..., Youngjae Yu, Yunsung Lee (23 authors)}\\
-        {\small CoRL 2026; also at CVPR 2026 Workshop (ScaleBot) \href{https://arxiv.org/abs/2511.20216}{[arXiv]} \href{https://worv-ai.github.io/costnav/}{[Website]} \quad \textit{Co-author}}
-    \end{onecolentry}
-\end{samepage}
-\par\penalty0\vspace{0.07 cm}
+        \vspace{0.10 cm}
 
-\begin{samepage}
-    \begin{onecolentry}
-        \textbf{Revisiting Residual Connections: Orthogonal Updates for Stable and Efficient Deep Networks}\\
-        {\small Giyeong Oh, Woohyun Cho, Siyeol Kim, \textbf{Suhwan Choi}, Youngjae Yu†}\\
-        {\small NeurIPS 2025 \href{https://arxiv.org/abs/2505.11881}{[arXiv]} \quad \textit{Co-author}}
-    \end{onecolentry}
-\end{samepage}
-\par\penalty0\vspace{0.07 cm}
+        \small Minchan Kim*, Minyeong Kim*, Junik Bae*, \textbf{Suhwan Choi}, Sungkyung Kim, Buru Chang†
 
-\begin{samepage}
-    \begin{onecolentry}
-        \textbf{CANVAS: Commonsense-Aware Navigation System for Intuitive Human-Robot Interaction}\\
-        {\small \textbf{Suhwan Choi}*, Yongjun Cho*, Minchan Kim*, Jaeyoon Jung*, Myunchul Joe, Yubeen Park, Minseo Kim, Sungwoong Kim, Sungjae Lee, Hwiseong Park, Jiwan Chung, Youngjae Yu†}\\
-        {\small ICRA 2025; also at NeurIPS 2024 OWA Workshop \textcolor{red}{\textbf{(Outstanding Paper Award, 3\%)}} \href{https://arxiv.org/abs/2410.01273}{[arXiv]} \href{https://worv-ai.github.io/canvas/}{[Website]} \quad \textit{Co-first author}}
-    \end{onecolentry}
-\end{samepage}
-\par\penalty0\vspace{0.07 cm}
+        \vspace{0.10 cm}
 
-\begin{samepage}
-    \begin{onecolentry}
-        \textbf{ESREAL: Exploiting Semantic Reconstruction to Mitigate Hallucinations in Vision-Language Models}\\
-        {\small Minchan Kim*, Minyeong Kim*, Junik Bae*, \textbf{Suhwan Choi}, Sungkyung Kim, Buru Chang†}\\
-        {\small ECCV 2024 \href{https://arxiv.org/abs/2403.16167}{[arXiv]} \quad \textit{Co-author}}
-    \end{onecolentry}
+        ECCV 2024
+    \end{pubentry}
 \end{samepage}
 
 \section{Education}
@@ -361,7 +400,7 @@
 \vspace{0.10 cm}
 \begin{onecolentry}
     \begin{highlights}
-        \item SNU AI Institute and Nongshim Youlchon Foundation award for applied AI research (AI+X).
+        \item Awarded by the Nongshim Youlchon Foundation through the SNU AI Institute for outstanding research in applied AI (AI+X).
     \end{highlights}
 \end{onecolentry}
 
@@ -376,7 +415,7 @@
 \vspace{0.10 cm}
 \begin{onecolentry}
     \begin{highlights}
-        \item National scholarship for top science \& engineering undergraduates; full tuition and study stipend.
+        \item Korea's national scholarship for top science \& engineering undergraduates, conferred in the President's name; covers full tuition plus a study stipend.
     \end{highlights}
 \end{onecolentry}
 
@@ -391,7 +430,8 @@
 \vspace{0.10 cm}
 \begin{onecolentry}
     \begin{highlights}
-        \item \textbf{4th/793} teams (2023); \textbf{3rd/618} (2024), quantum computing and machine learning.
+        \item Ranked \textbf{4th/793} teams in 2023, Ranked \textbf{3rd/618} teams in 2024.
+        \item Contest implementing quantum algorithms, quantum machine learning, quantum chemistry, and brain-teasing puzzles.
     \end{highlights}
 \end{onecolentry}
 
@@ -406,7 +446,8 @@
 \vspace{0.10 cm}
 \begin{onecolentry}
     \begin{highlights}
-        \item \textbf{1st place, Minister of Science and ICT Award}; symmetry-aware variational quantum algorithms.
+        \item \textbf{1st place, Minister of Science and ICT Award}
+        \item Utilizing symmetry to solve variational quantum algorithm (quantum machine learning) efficiently.
     \end{highlights}
 \end{onecolentry}
 
@@ -421,7 +462,8 @@
 \vspace{0.10 cm}
 \begin{onecolentry}
     \begin{highlights}
-        \item \textbf{3rd} Landmark Detection (3M KRW); \textbf{2nd} Shopping User Embedding/Classification (7M KRW).
+        \item \textbf{3rd place} on Landmark Detection (3,000,000 KRW)
+        \item \textbf{2nd place} on Shopping User Embedding Extraction, Classification (7,000,000 KRW)
     \end{highlights}
 \end{onecolentry}
 
@@ -618,11 +660,11 @@
 \vspace{0.10 cm}
 \begin{onecolentry}
     \begin{highlights}
-        \item \hrefWithoutArrow{https://github.com/allenai/vla-evaluation-harness}{\textbf{allenai/vla-evaluation-harness}}: Primary author. Unified framework for parallel, reproducible VLA evaluation (up to 47x wall-clock speedup in the paper), with isolated benchmark environments and a public \hrefWithoutArrow{https://allenai.github.io/vla-evaluation-harness/leaderboard/}{leaderboard}.
-        \item \hrefWithoutArrow{https://github.com/MilkClouds/libero-in-a-minute}{\textbf{MilkClouds/libero-in-a-minute}}: 23M-parameter policy reaching 95.2\% on LIBERO (mean of three seeds), trained in 50 seconds on one H100 (excluding data preparation and evaluation).
-        \item \hrefWithoutArrow{https://github.com/MilkClouds/awesome-vla-study}{\textbf{MilkClouds/awesome-vla-study}}: Curated VLA reading list, from generative methods through robot foundation models, RL, and world models.
-        \item \hrefWithoutArrow{https://github.com/MilkClouds/vla0-trl}{\textbf{MilkClouds/vla0-trl}}: Unofficial VLA-0 reimplementation in $\sim$1,200 lines; $\sim$92\% on LIBERO via Qwen2.5-VL text-action prediction.
+        \item \hrefWithoutArrow{https://github.com/allenai/vla-evaluation-harness}{\textbf{allenai/vla-evaluation-harness}} {\footnotesize\color{gray}(\faStar[regular]\,617)}: Primary author. Unified evaluation framework for VLA models across robot simulation benchmarks with 47x throughput via batch parallel evaluation, Docker-isolated benchmarks, and the largest unified VLA \hrefWithoutArrow{https://allenai.github.io/vla-evaluation-harness/leaderboard/}{leaderboard} (2,400+ models $\times$ 18 benchmarks).
+        \item \hrefWithoutArrow{https://github.com/MilkClouds/awesome-vla-study}{\textbf{MilkClouds/awesome-vla-study}} {\footnotesize\color{gray}(\faStar[regular]\,387)}: Curated reading list on VLA models, from diffusion/flow matching foundations through robot foundation model architectures to data scaling, RL fine-tuning, and world models.
+        \item \hrefWithoutArrow{https://github.com/MilkClouds/vla0-trl}{\textbf{MilkClouds/vla0-trl}} {\footnotesize\color{gray}(\faStar[regular]\,80)}: Unofficial VLA-0 reimplementation with TRL's SFTTrainer in $\sim$1,200 lines (vs 10,000+ in common VLA codebases); $\sim$92\% on LIBERO by fine-tuning Qwen2.5-VL to predict actions as text.
         \item \hrefWithoutArrow{https://github.com/open-world-agents}{\textbf{open-world-agents}}: Core contributor and maintainer with 250+ merged PRs. Built comprehensive multimodal desktop agent framework: optimized data collection tool (\hrefWithoutArrow{https://github.com/open-world-agents/ocap}{ocap}), standardized efficient data format (\hrefWithoutArrow{https://open-world-agents.github.io/open-world-agents/data/technical-reference/format-guide/}{OWAMcap}), \hrefWithoutArrow{https://github.com/open-world-agents/owa-dataset-visualizer}{dataset visualizer}, multimedia data management/processing pipelines, agent training, and CI/CD.
+        \item Other projects are listed at \hrefWithoutArrow{https://github.com/MilkClouds\#open-source-projects}{\textbf{github.com/MilkClouds}}.
     \end{highlights}
 \end{onecolentry}
 
@@ -637,9 +679,9 @@
 \vspace{0.10 cm}
 \begin{onecolentry}
     \begin{highlights}
-        \item \textbf{linkedin/Liger-Kernel}: Added InternVL3, SmolVLM2 support (\hrefWithoutArrow{https://github.com/linkedin/Liger-Kernel/pull/878}{\textbf{\#878}}, \hrefWithoutArrow{https://github.com/linkedin/Liger-Kernel/pull/919}{\textbf{\#919}}).
-        \item \textbf{huggingface}: Fixed multimodal processor bugs (\hrefWithoutArrow{https://github.com/huggingface/transformers/pull/41864}{\textbf{transformers\#41864}}, \hrefWithoutArrow{https://github.com/huggingface/transformers/pull/41865}{\textbf{\#41865}}, \hrefWithoutArrow{https://github.com/huggingface/transformers/pull/41871}{\textbf{\#41871}}), added ImageProcessor API (\hrefWithoutArrow{https://github.com/huggingface/transformers/pull/39603}{\textbf{\#39603}}), PeftModel warning (\hrefWithoutArrow{https://github.com/huggingface/transformers/pull/32085}{\textbf{\#32085}}), SDXL batch fix (\hrefWithoutArrow{https://github.com/huggingface/diffusers/pull/5807}{\textbf{diffusers\#5807}}).
-        \item \textbf{open-mmlab}: Fixed distributed training deadlocks (\hrefWithoutArrow{https://github.com/open-mmlab/mmdetection/pull/9476}{\textbf{mmdetection\#9476}}, \hrefWithoutArrow{https://github.com/open-mmlab/mmsegmentation/pull/2398}{\textbf{mmsegmentation\#2398}})
+        \item \textbf{linkedin/Liger-Kernel} {\footnotesize\color{gray}(\faStar[regular]\,6.6k)}: Added InternVL3, SmolVLM2 support (\hrefWithoutArrow{https://github.com/linkedin/Liger-Kernel/pull/878}{\textbf{\#878}}, \hrefWithoutArrow{https://github.com/linkedin/Liger-Kernel/pull/919}{\textbf{\#919}}).
+        \item \textbf{huggingface} {\footnotesize\color{gray}(\faStar[regular]\,166k)}: Fixed multimodal processor bugs (\hrefWithoutArrow{https://github.com/huggingface/transformers/pull/41864}{\textbf{transformers\#41864}}, \hrefWithoutArrow{https://github.com/huggingface/transformers/pull/41865}{\textbf{\#41865}}, \hrefWithoutArrow{https://github.com/huggingface/transformers/pull/41871}{\textbf{\#41871}}), added ImageProcessor API (\hrefWithoutArrow{https://github.com/huggingface/transformers/pull/39603}{\textbf{\#39603}}), PeftModel warning (\hrefWithoutArrow{https://github.com/huggingface/transformers/pull/32085}{\textbf{\#32085}}), SDXL batch fix (\hrefWithoutArrow{https://github.com/huggingface/diffusers/pull/5807}{\textbf{diffusers\#5807}}).
+        \item \textbf{open-mmlab} {\footnotesize\color{gray}(\faStar[regular]\,33k)}: Fixed distributed training deadlocks (\hrefWithoutArrow{https://github.com/open-mmlab/mmdetection/pull/9476}{\textbf{mmdetection\#9476}}, \hrefWithoutArrow{https://github.com/open-mmlab/mmsegmentation/pull/2398}{\textbf{mmsegmentation\#2398}})
     \end{highlights}
 \end{onecolentry}
 
@@ -654,7 +696,7 @@
 \vspace{0.10 cm}
 \begin{onecolentry}
     \begin{highlights}
-        \item Research topics: neural ODEs, \href{https://github.com/pylixir-team/pylixir}{RL-based game solving}, parallel computing, causal inference, voice generation.
+        \item Participated in research projects: neural ODE study, \href{https://github.com/pylixir-team/pylixir}{RL-based game solving}, parallel computing, causal inference, voice generation
     \end{highlights}
 \end{onecolentry}
 
@@ -676,10 +718,25 @@
 \section{Skills}
 
 \begin{onecolentry}
-    \textbf{Programming:} Python, C++, Rust, HTML/CSS/JS.\\
-    \textbf{ML/AI:} PyTorch, Transformers, Diffusers, LeRobot, ROS, OpenMMLab.\\
-    \textbf{Infrastructure:} Linux, Slurm, Docker, Ansible, Ceph, GitHub Actions, HPC.\\
-    \textbf{Languages:} Korean (Native), English.
+    \textbf{Programming Languages:} Highly proficient in Python; experienced with C++, Rust, HTML/CSS/JS, ...
+\end{onecolentry}
+
+\vspace{0.1 cm}
+
+\begin{onecolentry}
+    \textbf{ML/AI:} PyTorch, HuggingFace (Transformers, Diffusers, LeRobot, ...), open-mmlab libraries, ROS
+\end{onecolentry}
+
+\vspace{0.1 cm}
+
+\begin{onecolentry}
+    \textbf{Infrastructure \& DevOps:} Linux, Slurm, Docker, Ansible, Ceph, GitHub Actions CI/CD, HPC infrastructure
+\end{onecolentry}
+
+\vspace{0.1 cm}
+
+\begin{onecolentry}
+    \textbf{Languages:} Korean (Native), English
 \end{onecolentry}
 
 \end{document}
