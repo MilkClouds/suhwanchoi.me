@@ -17,8 +17,8 @@ function stars({ stargazers_count: count }) {
   return count;
 }
 
-async function owaStars() {
-  let total = stars(await github('repos/worv-ai/D2E'));
+async function owaOrgStars() {
+  let total = 0;
   for (let page = 1; ; page++) {
     const repos = await github('orgs/open-world-agents/repos?type=public&per_page=100&page=' + page);
     if (page === 1 && !repos.length) throw new Error('Missing OWA repositories');
@@ -29,17 +29,25 @@ async function owaStars() {
   }
 }
 
+async function owaStars() {
+  const [org, d2e] = await Promise.all([owaOrgStars(), github('repos/worv-ai/D2E')]);
+  return org + stars(d2e);
+}
+
 const links = /<a class="stars" href="https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/stargazers">[\d,]+|data-stars="owa"[^>]*>[\d,]+\+?/g;
-for (const [link, repo] of html.matchAll(links)) {
+const updates = await Promise.all(Array.from(html.matchAll(links), async ([link, repo]) => {
   try {
     const count = repo ? stars(await github('repos/' + repo)) : await owaStars();
     const label = !repo && count >= 100
       ? (Math.floor(count / 100) * 100).toLocaleString('en-US') + '+'
       : count.toLocaleString('en-US');
-    html = html.replace(link, link.replace(/[\d,]+\+?$/, label));
     console.log(repo ?? 'OWA + D2E', count);
+    return link.replace(/[\d,]+\+?$/, label);
   } catch (error) {
     console.warn(repo ?? 'OWA + D2E', error.message, 'Keeping the checked-in count.');
+    return link;
   }
-}
+}));
+let index = 0;
+html = html.replace(links, () => updates[index++]);
 await writeFile(page, html);

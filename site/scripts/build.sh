@@ -13,9 +13,12 @@ cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 root="$(pwd)"
 out="$root/_site"
 
-# 1. CV PDF. (No output redirect: TeX writes compile errors to stdout, so
-#    swallowing it would hide why a failed build failed.)
-latexmk -pdf -interaction=nonstopmode -halt-on-error -cd "$root/site/cv/suhwan_choi_cv.tex"
+# 1. Only CI can supply an exact cache hit. Local builds always run latexmk.
+if [[ "${CV_CACHE_HIT:-}" == true ]]; then
+  test -s "$root/site/cv/suhwan_choi_cv.pdf" || { echo "Missing cached CV" >&2; exit 1; }
+else
+  latexmk -pdf -interaction=nonstopmode -halt-on-error -cd "$root/site/cv/suhwan_choi_cv.tex"
+fi
 
 # 2. Blog. Quarto renders inside its own project directory; then we copy
 #    that output into the static site tree consumed by the final assembly.
