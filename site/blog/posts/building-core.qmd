@@ -10,7 +10,7 @@ citation:
   url: https://suhwanchoi.me/blog/posts/building-core.html
 ---
 
-I led the design and deployment of **CORE** (Compute-Oriented Research Environment), [Maum.AI](https://maum.ai/)’s shared platform for language, speech, vision, and robotics research. We started with twelve DGX H100 servers. By October 2026, CORE spanned two sites with **156 GPUs and 584 TiB of usable storage**.
+I led the design and deployment of **CORE** (Compute-Oriented Research Environment), [Maum.AI](https://maum.ai/)’s shared platform for language, speech, vision, and robotics research. We started with twelve DGX H100 servers. By October 2026, CORE spanned two sites with **156 GPUs and 584 TiB of usable capacity on all-NVMe CephFS clusters**.
 
 My background is in multimodal AI research, and CORE was my first foray into infrastructure engineering. In designing the platform, I drew on established practices across large-scale AI clusters and academic HPC centers, from network topology and distributed storage to workload scheduling and software environments. Among the many useful references were [NVIDIA’s DGX BasePOD architecture](https://docs.nvidia.com/dgx-basepod/reference-architecture-infrastructure-foundation-enterprise-ai/latest/reference-architectures.html) and [SK Telecom’s account of building and operating its AI training cluster](https://www.youtube.com/watch?v=gDm6LG--ysw).
 
