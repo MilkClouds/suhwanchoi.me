@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+  <style>
+    .title { font-size: 15px; font-weight: 600; fill: #1f2328; }
+    .mono { font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1f2328; }
+    .monosm { font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: #57606a; }
+    .note { font-size: 11.5px; fill: #57606a; }
+    .box { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.4; rx: 8; }
+    .tablebox { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.4; rx: 8; }
+    .packbox { fill: #ddf4ff; stroke: #1f6feb; stroke-width: 1.6; rx: 8; }
+    .member { fill: #ffffff; stroke: #54aeff; stroke-width: 1.2; rx: 4; }
+    .arrow { stroke: #1f6feb; stroke-width: 1.6; fill: none; marker-end: url(#head); }
+    .rootline { stroke: #8c959f; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f6feb"/>
+    </marker>
+  </defs>
+
+  <text class="title" x="20" y="28">A Blob-Referenced Columnar Dataset (BRCD) is one self-contained folder</text>
+  <text class="note" x="20" y="48">Tables hold the data and a string reference per blob; a Blob Pack holds the bytes in uncompressed zip shards.</text>
+
+  <rect class="box" x="20" y="64" width="840" height="320"/>
+  <text class="mono" x="36" y="88">dataset/</text>
+  <path class="rootline" d="M 44 96 L 44 348"/>
+
+  <!-- tables -->
+  <rect class="tablebox" x="60" y="104" width="354" height="140"/>
+  <text class="mono" x="76" y="126">table/  (HF Datasets: Arrow or parquet)</text>
+  <text class="monosm" x="76" y="150">image_ref</text>
+  <text class="monosm" x="348" y="150">label</text>
+  <line x1="76" y1="158" x2="398" y2="158" stroke="#d0d7de" stroke-width="1"/>
+  <text class="monosm" x="76" y="176">zip://img/000001.jpg::media/…</text>
+  <text class="monosm" x="348" y="176">3</text>
+  <text class="monosm" x="76" y="194">zip://img/000002.jpg::media/…</text>
+  <text class="monosm" x="348" y="194">7</text>
+  <text class="monosm" x="76" y="212">zip://clips/ep0.mp4::media/…</text>
+  <text class="monosm" x="348" y="212">1</text>
+  <text class="note" x="76" y="234">columnar ops never touch blob bytes</text>
+
+  <!-- packs -->
+  <rect class="packbox" x="480" y="104" width="364" height="140"/>
+  <text class="mono" x="496" y="126">media/  (Blob Pack)</text>
+  <rect class="member" x="496" y="140" width="150" height="24"/>
+  <text class="monosm" x="506" y="156">pack-0000.zip</text>
+  <rect class="member" x="496" y="172" width="150" height="24"/>
+  <text class="monosm" x="506" y="188">pack-0001.zip</text>
+  <rect class="member" x="496" y="204" width="150" height="24"/>
+  <text class="monosm" x="506" y="220">pack-0002.zip</text>
+  <text class="note" x="662" y="160">STORED zip shards,</text>
+  <text class="note" x="662" y="178">each ≤ 4 GiB,</text>
+  <text class="note" x="662" y="196">readable by any</text>
+  <text class="note" x="662" y="214">zip tool</text>
+
+  <path class="arrow" d="M 422 180 L 474 180"/>
+  <text class="note" x="448" y="170" text-anchor="middle" font-size="10.5">resolves</text>
+
+  <!-- inside a shard -->
+  <rect class="box" x="60" y="262" width="784" height="104"/>
+  <text class="mono" x="76" y="284">inside pack-0000.zip</text>
+  <rect class="member" x="76" y="296" width="132" height="28"/>
+  <text class="monosm" x="86" y="314">img/000001.jpg</text>
+  <rect class="member" x="216" y="296" width="132" height="28"/>
+  <text class="monosm" x="226" y="314">img/000002.jpg</text>
+  <rect class="member" x="356" y="296" width="140" height="28"/>
+  <text class="monosm" x="366" y="314">clips/ep0.mp4</text>
+  <rect class="member" x="504" y="296" width="120" height="28"/>
+  <text class="monosm" x="514" y="314">audio/u17.flac</text>
+  <text class="monosm" x="636" y="314">…</text>
+  <text class="note" x="76" y="350">Each member is a contiguous byte range, read with one positioned read; video and audio stay in their own containers.</text>
+</svg>

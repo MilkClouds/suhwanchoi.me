@@ -1,622 +1,412 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>Suhwan Choi</title>
-  <meta name="author" content="Suhwan Choi">
-  <meta name="description" content="Suhwan Choi — research in robotics, embodied AI, and multimodal learning.">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
+  <title>Suhwan Choi · Research</title>
+  <meta name="description" content="Suhwan Choi, Principal Researcher at Maum.AI and undergraduate at Seoul National University. Research on embodied intelligence, multimodal foundation models, and robot learning and evaluation.">
+  <link rel="icon" href="images/favicon/favicon.ico">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="stylesheet.css?v=10">
+  <script defer src="home.js?v=6"></script>
+  <script defer src="previews.js?v=4"></script>
 </head>
-
-<body>
-  <nav class="topnav">
-    <div class="topnav-inner">
-      <a href="/" class="topnav-brand">Suhwan Choi</a>
-      <span class="topnav-links">
-        <a href="/">Home</a>
-        <a href="blog/">Blog</a>
-      </span>
+<body id="top">
+<nav class="wrap" aria-label="Main">
+  <a href="blog/">Blog</a>
+  <a href="suhwan_choi_cv.pdf">CV</a>
+</nav>
+<main class="wrap">
+  <div class="intro">
+    <h1>Suhwan Choi</h1>
+    <a class="portrait" href="images/suhwan_choi.jpg"><img src="images/suhwan_choi.jpg" width="512" height="512" alt="Portrait of Suhwan Choi"></a>
+    <div class="bio">
+      <p>I'm a Principal Researcher at <a href="https://maum.ai/">Maum.AI</a>, where I lead autonomous robotics research, and an undergraduate studying Physics and Computer Science at <a href="https://www.snu.ac.kr/">Seoul National University</a>.</p>
+      <p>I work on embodied intelligence, multimodal foundation models, and scalable methods for robot learning and evaluation.</p>
+      <div class="contacts">
+        <a href="mailto:milkclouds00@gmail.com">Email</a>
+        <a href="https://scholar.google.com/citations?user=MpNWR7MAAAAJ">Scholar</a>
+        <a href="https://www.linkedin.com/in/suhwan-choi-5a0461204/">LinkedIn</a>
+        <a href="https://github.com/MilkClouds">GitHub</a>
+      </div>
     </div>
-  </nav>
-
-  <table
-    style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-    <tbody>
-      <tr style="padding:0px">
-        <td style="padding:0px">
-          <!-- Header Section -->
-          <table
-            style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr style="padding:0px">
-                <td style="padding:2.5%;width:63%;vertical-align:middle">
-                  <p class="name" style="text-align: center;">Suhwan Choi</p>
-                  <p>
-                    I'm a Principal Researcher at <a href="https://maum.ai/">Maum.ai</a>, where I lead autonomous
-                    robotics research, and an undergraduate studying Physics and Computer Science at
-                    <a href="https://www.snu.ac.kr/">Seoul National University</a>.
-                    <br><br>
-                    My research focuses on embodied intelligence, multimodal foundation models, and scalable methods
-                    for robot learning and evaluation.
-                  </p>
-                  <p style="text-align:center">
-                    <a href="mailto:milkclouds00@gmail.com">Email</a> &nbsp;/&nbsp;
-                    <a href="suhwan_choi_cv.pdf">CV</a> &nbsp;/&nbsp;
-                    <a href="https://scholar.google.com/citations?user=MpNWR7MAAAAJ">Google Scholar</a> &nbsp;/&nbsp;
-                    <a href="https://www.linkedin.com/in/suhwan-choi-5a0461204/">LinkedIn</a> &nbsp;/&nbsp;
-                    <a href="https://github.com/MilkClouds">GitHub</a> &nbsp;/&nbsp;
-                    <a href="blog/">Blog</a>
-                  </p>
-                </td>
-                <td style="padding:2.5%;width:37%;max-width:37%">
-                  <a href="images/suhwan_choi.jpg"><img
-                      style="width:100%;max-width:100%;object-fit: cover; border-radius: 50%;" alt="profile photo"
-                      src="images/suhwan_choi.jpg" class="hoverZoomLink"></a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <!-- Research Section Header -->
-          <table
-            style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr>
-                <td style="padding:16px;width:100%;vertical-align:middle">
-                  <h2>Research & Publications</h2>
-                  <p>
-                    Selected work on robot learning, multimodal models, and evaluation. Representative papers are
-                    <span class="highlight">highlighted</span>. <small>* Equal contribution; &dagger; corresponding author.</small>
-                  </p>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <!-- Publications Table -->
-          <table
-            style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-
-              <!-- COOK-E Publication -->
-              <tr>
-                <td style="padding:8px;width:100%;vertical-align:middle">
-                  <a href="https://worv-ai.github.io/COOK-E/">
-                    <span class="papertitle">COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks</span>
-                  </a>
-                  <br>
-                  Jin Hyeon Kim*, Seonghu Jeon*, Hyunkoo Lee*, Tongmin Kim*, Junsu Kim*, MinSeo Kim*, Jiwon Kang*,
-                  Junhyeok Choi*, <strong>Suhwan Choi*</strong>, Jaeyoon Jung*, Woojin Cheong*, Jaeeun Lee*, Kyochul Jang,
-                  Jisang Han, Hyeongmin Lee, Yuke Zhu, Danfei Xu, Jiajun Wu, Marc Pollefeys, Sunghwan Hong&dagger;,
-                  Youngjae Yu&dagger;, Seungryong Kim&dagger;, Yunsung Lee&dagger;
-                  <br>
-                  <em>arXiv 2026</em>
-                  <br>
-                  <a href="https://arxiv.org/abs/2612.27404">arXiv</a> /
-                  <a href="https://worv-ai.github.io/COOK-E/">project page</a> /
-                  <a href="https://github.com/worv-ai/COOK-E">code</a> /
-                  <a href="https://worv-ai.github.io/COOK-E/leaderboard.html">leaderboard</a>
-                  <p></p>
-                  <p>A benchmark for long-horizon human-robot collaboration that measures team efficiency and human
-                    burden alongside task completion.</p>
-                </td>
-              </tr>
-
-              <!-- CollaParte Publication -->
-              <tr>
-                <td style="padding:8px;width:100%;vertical-align:middle">
-                  <a href="https://worv-ai.github.io/collaparte/">
-                    <span class="papertitle">Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners</span>
-                  </a>
-                  <br>
-                  Hyeongmin Lee*&dagger;, Seonghu Jeon*, Sunghwan Hong, Jaeyoon Jung, <strong>Suhwan Choi</strong>,
-                  Jin Hyeon Kim, Seungryong Kim&dagger;, Yunsung Lee&dagger;
-                  <br>
-                  <em>arXiv 2026</em>
-                  <br>
-                  <a href="https://arxiv.org/abs/2612.17541">arXiv</a> /
-                  <a href="https://worv-ai.github.io/collaparte/">project page</a> /
-                  <a href="https://github.com/worv-ai/collaparte">code</a>
-                  <p></p>
-                  <p>CollaParte isolates partner timing shifts in bimanual collaboration and introduces Fermata to mitigate premature departures caused by action-chunk leakage.</p>
-                </td>
-              </tr>
-
-              <!-- Molmo3 Publication -->
-              <tr class="highlight">
-                <td style="padding:8px;width:100%;vertical-align:middle">
-                  <a href="https://allenai.org/papers/molmo3">
-                    <span class="papertitle">Molmo3: Unifying Visual Grounding and 3D Understanding in a Fully Open Vision-Language Model</span>
-                  </a>
-                  <br>
-                  Chris Dongjoo Kim*, Sangho Lee*, Christopher Clark*, Heeseung Yun, Jaehyeon Son,
-                  <strong>Suhwan Choi</strong>, Yeonseok Jung, Taira Anderson, Sangkyu Lee, Weikai Huang, Savya Khosla,
-                  Yue Yang, Vincent Shao, Jaemin Cho, Rohun Tripathi, Zhongzheng Ren, Jae Sung Park, Winson Han,
-                  Zsolt Kira, Gunhee Kim, Ranjay Krishna, Noah A. Smith
-                  <br>
-                  <em>Technical report, 2026</em>
-                  <br>
-                  <a href="https://allenai.org/papers/molmo3">report</a> /
-                  <a href="https://allenai.org/blog/molmo3">project overview</a>
-                  <p></p>
-                  <p>An open vision-language model for spatial understanding and grounding. I led the controlled VLA
-                    backbone comparison and contributed to embodied reasoning data and DoPoints questions.</p>
-                </td>
-              </tr>
-
-              <!-- PonderPounce-WM Publication -->
-              <tr>
-                <td style="padding:8px;width:100%;vertical-align:middle">
-                  <a href="https://worv-ai.github.io/ponderpounce-wm/">
-                    <span class="papertitle">PonderPounce-WM: When Does Predicting the Future Help Context-Dependent Robot Control?</span>
-                  </a>
-                  <br>
-                  Jaeyoon Jung, <strong>Suhwan Choi</strong>, Yunsung Lee&dagger;, Youngjae Yu&dagger;
-                  <br>
-                  <em>NeurIPS 2026 Workshop (PhysWorldAI)</em>
-                  <br>
-                  <a href="https://arxiv.org/abs/2611.26996">arXiv</a> /
-                  <a href="https://worv-ai.github.io/ponderpounce-wm/">project page</a>
-                  <p></p>
-                  <p>Future-feature prediction as auxiliary supervision improves context-dependent robot control without
-                    passing predicted future tokens directly to the policy.</p>
-                </td>
-              </tr>
-
-              <!-- PonderPounce Publication -->
-              <tr class="highlight">
-                <td style="padding:8px;width:100%;vertical-align:middle">
-                  <a href="https://worv-ai.github.io/ponderpounce/">
-                    <span class="papertitle">PonderPounce: A Pretrained MLLM as an Episode Context Engine for Robot
-                      Control</span>
-                  </a>
-                  <br>
-                  <strong>Suhwan Choi*</strong>, Jaeyoon Jung*, Sungkyung Kim, Yunsung Lee&dagger;, Youngjae Yu&dagger;
-                  <br>
-                  <em>NeurIPS 2026 Workshop (Robot Learning)</em>
-                  <br>
-                  <a href="https://arxiv.org/abs/2608.24115">arXiv</a>
-                  /
-                  <a href="https://worv-ai.github.io/ponderpounce/">project page</a>
-                  /
-                  <a href="https://github.com/worv-ai/PonderPounce">code</a> /
-                  <a href="https://www.robot-learning.ml/2026/papers/">workshop</a>
-                  <p></p>
-                  <p>A pretrained MLLM's context window as episode memory for a dual-system VLA.</p>
-                </td>
-              </tr>
-
-              <!-- WorldCam Publication -->
-              <tr>
-                <td style="padding:8px;width:100%;vertical-align:middle">
-                  <a href="https://cvlab-kaist.github.io/WorldCam/">
-                    <span class="papertitle">WorldCam: Interactive Autoregressive 3D Gaming Worlds with Camera Pose as a
-                      Unifying Geometric Representation</span>
-                  </a>
-                  <br>
-                  Jisu Nam, Yicong Hong, Chun-Hao Paul Huang, Feng Liu, JoungBin Lee, Jiyoung Kim, Siyoon Jin, Yunsung
-                  Lee, Jaeyoon Jung, <strong>Suhwan Choi</strong>, Seungryong Kim&dagger;, Yang Zhou&dagger;
-                  <br>
-                  <em>CVPR 2026 Workshop (Video World Models)</em>
-                  <br>
-                  <a href="https://arxiv.org/abs/2603.16871">arXiv</a>
-                  /
-                  <a href="https://cvlab-kaist.github.io/WorldCam/">project page</a>
-                  /
-                  <a href="https://videoworldmodel-workshop.github.io/">workshop</a>
-                  <p></p>
-                  <p>An interactive gaming world model using camera pose as a unifying geometric representation for
-                    precise action control and long-horizon 3D consistency.</p>
-                </td>
-              </tr>
-
-              <!-- vla-eval Publication -->
-              <tr class="highlight">
-                <td style="padding:8px;width:100%;vertical-align:middle">
-                  <a href="https://arxiv.org/abs/2603.13966">
-                    <span class="papertitle">vla-eval: A Unified Evaluation Harness for Vision-Language-Action
-                      Models</span>
-                  </a>
-                  <br>
-                  <strong>Suhwan Choi</strong>, Yunsung Lee, Yubeen Park, Chris Dongjoo Kim, Ranjay Krishna, Dieter Fox,
-                  Youngjae Yu
-                  <br>
-                  <em>ICRA 2026 Workshop (VLA Pipelines for Real Robots)</em>
-                  <br>
-                  <a href="https://arxiv.org/abs/2603.13966">arXiv</a>
-                  /
-                  <a href="https://github.com/allenai/vla-evaluation-harness">code</a>
-                  /
-                  <a href="https://allenai.github.io/vla-evaluation-harness/leaderboard/">leaderboard</a>
-                  /
-                  <a href="https://icra2026vlapipeline.github.io/">workshop</a>
-                  <p></p>
-                  <p>A unified harness for reproducible evaluation of vision-language-action models, with up to 47x
-                    wall-clock speedup via episode sharding and batch inference, isolated benchmark environments,
-                    and a public leaderboard.</p>
-                </td>
-              </tr>
-
-              <!-- D2E Publication -->
-              <tr class="highlight">
-                <td style="padding:8px;width:100%;vertical-align:middle">
-                  <a href="https://worv-ai.github.io/d2e/">
-                    <span class="papertitle">D2E: Scaling Vision-Action Pretraining on Desktop Data for Transfer to
-                      Embodied AI</span>
-                  </a>
-                  <br>
-                  <strong>Suhwan Choi*</strong>, Jaeyoon Jung*, Haebin Seong*, Minchan Kim, Minyeong Kim, Yongjun Cho,
-                  Yoonshik Kim, Yubeen Park, Youngjae Yu†, Yunsung Lee†
-                  <br>
-                  <em>ICLR 2026</em>
-                  <br>
-                  <a href="https://arxiv.org/abs/2510.05684">arXiv</a> /
-                  <a href="https://worv-ai.github.io/d2e/">project page</a>
-                  <p></p>
-                  <p>Scaling vision-action pretraining on desktop data enables effective transfer to embodied AI tasks.
-                  </p>
-                </td>
-              </tr>
-
-              <!-- CostNav Publication -->
-              <tr>
-                <td style="padding:8px;width:100%;vertical-align:middle">
-                  <a href="https://worv-ai.github.io/costnav/">
-                    <span class="papertitle">CostNav: A Navigation Benchmark for Real-World Economic-Cost Evaluation of
-                      Physical AI Agents</span>
-                  </a>
-                  <br>
-                  Haebin Seong*, Sungmin Kim*, Yongjun Cho*, Myunchul Joe, Geunwoo Kim, Yubeen Park, Sunhoo Kim,
-                  Samwoo Seong, Yoonshik Kim, <strong>Suhwan Choi</strong>, Jaeyoon Jung, Jiyong Youn, Jinmyung Kwak,
-                  Sunghee Ahn, Jaemin Lee, Younggil Do, Seungyeop Yi, Woojin Cheong, Minhyeok Oh, Minchan Kim, Seongjae
-                  Kang, Youngjae Yu&dagger;, Yunsung Lee&dagger;
-                  <br>
-                  <em>CoRL 2026</em><br>
-                  <span style="color:#666">Also at CVPR 2026 Workshop (ScaleBot)</span>
-                  <br>
-                  <a href="https://arxiv.org/abs/2511.20216">arXiv</a>
-                  /
-                  <a href="https://worv-ai.github.io/costnav/">project page</a>
-                  /
-                  <a href="https://github.com/worv-ai/CostNav">code</a>
-                  /
-                  <a href="https://scalebot-workshop.github.io/">workshop</a>
-                  <p></p>
-                  <p>A navigation benchmark that shifts evaluation from purely technical metrics to real-world economic
-                    cost and revenue, featuring high-fidelity physics simulation with delivery robot dynamics.</p>
-                </td>
-              </tr>
-
-              <!-- Orthogonal Updates Publication -->
-              <tr>
-                <td style="padding:8px;width:100%;vertical-align:middle">
-                  <a href="https://arxiv.org/abs/2505.11881">
-                    <span class="papertitle">Revisiting Residual Connections: Orthogonal Updates for Stable and
-                      Efficient Deep Networks</span>
-                  </a>
-                  <br>
-                  Giyeong Oh, Woohyun Cho, Siyeol Kim, <strong>Suhwan Choi</strong>, Youngjae Yu†
-                  <br>
-                  <em>NeurIPS 2025</em>
-                  <br>
-                  <a href="https://arxiv.org/abs/2505.11881">arXiv</a>
-                  <p></p>
-                  <p>Revisiting residual connections with orthogonal updates for more stable and efficient deep
-                    networks.</p>
-                </td>
-              </tr>
-
-              <!-- CANVAS Publication -->
-              <tr class="highlight">
-                <td style="padding:8px;width:100%;vertical-align:middle">
-                  <a href="https://worv-ai.github.io/canvas/">
-                    <span class="papertitle">CANVAS: Commonsense-Aware Navigation System for Intuitive Human-Robot
-                      Interaction</span>
-                  </a>
-                  <br>
-                  <strong>Suhwan Choi*</strong>, Yongjun Cho*, Minchan Kim*, Jaeyoon Jung*, Myunchul Joe, Yubeen Park,
-                  Minseo Kim, Sungwoong Kim, Sungjae Lee, Hwiseong Park, Jiwan Chung, Youngjae Yu†
-                  <br>
-                  <em>ICRA 2025</em><br>
-                  <span style="color:#666">Also at NeurIPS 2024 Workshop (Open-World Agents)</span> &nbsp; <font color="red">
-                    <strong>(<a href="https://sites.google.com/view/open-world-agents/awards" style="color:inherit">Outstanding Paper Award</a>, 3%)</strong>
-                  </font>
-                  <br>
-                  <a href="https://arxiv.org/abs/2410.01273">arXiv</a> /
-                  <a href="https://worv-ai.github.io/canvas/">project page</a>
-                  <p></p>
-                  <p>A commonsense-aware navigation system that enables intuitive human-robot interaction through
-                    natural language understanding.</p>
-                </td>
-              </tr>
-
-              <!-- ESREAL Publication -->
-              <tr>
-                <td style="padding:8px;width:100%;vertical-align:middle">
-                  <a href="https://arxiv.org/abs/2403.16167">
-                    <span class="papertitle">ESREAL: Exploiting Semantic Reconstruction to Mitigate Hallucinations in
-                      Vision-Language Models</span>
-                  </a>
-                  <br>
-                  Minchan Kim*, Minyeong Kim*, Junik Bae*, <strong>Suhwan Choi</strong>, Sungkyung Kim, Buru Chang†
-                  <br>
-                  <em>ECCV 2024</em>
-                  <br>
-                  <a href="https://arxiv.org/abs/2403.16167">arXiv</a>
-                  <p></p>
-                  <p>Exploiting semantic reconstruction to mitigate hallucinations in vision-language models.</p>
-                </td>
-              </tr>
-
-            </tbody>
-          </table>
-
-          <!-- Experience Section -->
-          <table
-            style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr>
-                <td style="padding:16px;width:100%;vertical-align:middle">
-                  <h2>Experience</h2>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <table
-            style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr>
-                <td style="padding:0px;width:100%;vertical-align:middle">
-                  <strong><a href="https://maum.ai/">Maum.ai</a></strong> (Feb 2024 – Present)
-                  <br>
-                  Principal Researcher (since Feb 2025)
-                  <ul>
-                    <li>Founded autonomous robotics research division as the first researcher, leading strategic
-                      decisions and team expansion to 10 researchers.</li>
-                    <li>Contributed as first author to majority of research projects in robotic navigation and embodied
-                      AI.</li>
-                    <li>Led CORE: Slurm-based DGX Cluster construction project (96 H100 GPUs, 12 nodes). <a
-                        href="https://worv.ghost.io/core-construction/">[Blog]</a></li>
-                    <li>Implemented company-wide Notion workspace enhancing productivity and streamlining workflows. <a
-                        href="https://milkclouds.notion.site/DBs-template-1816b908318e809e9f93ecbfe7d4ca86">[Template]</a>
-                    </li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:0px;width:100%;vertical-align:middle">
-                  <strong>Machine Learning Engineer Intern</strong> at <a
-                    href="https://hyperconnect.com/">Hyperconnect</a> (July 2023 – Jan 2024)
-                  <ul>
-                    <li>Worked on diffusion-based personalized profile image generation for real-world applications.
-                    </li>
-                  </ul>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <!-- Talks Section -->
-          <table
-            style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr>
-                <td style="padding:16px;width:100%;vertical-align:middle">
-                  <h2>Talks</h2>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <table
-            style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr>
-                <td style="padding:0px 16px;width:100%;vertical-align:middle">
-                  <strong>Beyond Powerful Brains, VLAs, and WAMs: Rethinking the Cognitive and Sensorimotor Foundations
-                    of Embodied Intelligence</strong>
-                  <br>
-                  <a href="https://deepest.ai/">Deepest: SNU Deep Learning Society</a> &nbsp;&middot;&nbsp; Sept 19,
-                  2026 &nbsp;&middot;&nbsp; <a href="talks/beyond-brains.pdf">slides</a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <!-- Open Source Section -->
-          <table
-            style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr>
-                <td style="padding:16px;width:100%;vertical-align:middle">
-                  <h2>Open Source Projects</h2>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <table
-            style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr>
-                <td style="padding:0px 16px;width:100%;vertical-align:middle">
-                  <strong><a
-                      href="https://github.com/allenai/vla-evaluation-harness">allenai/vla-evaluation-harness</a></strong>
-                  <a href="https://github.com/allenai/vla-evaluation-harness/stargazers"><img
-                      src="https://img.shields.io/github/stars/allenai/vla-evaluation-harness?style=flat&amp;logo=github&amp;label="
-                      alt="GitHub stars"></a>
-                  <ul>
-                    <li>Primary author of a unified evaluation framework for vision-language-action models, with
-                      parallel evaluation (up to 47x wall-clock speedup in the paper), reproducible benchmark environments,
-                      and a public <a href="https://allenai.github.io/vla-evaluation-harness/leaderboard/">leaderboard</a>.</li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:0px 16px;width:100%;vertical-align:middle">
-                  <strong><a href="https://github.com/MilkClouds/libero-in-a-minute">MilkClouds/libero-in-a-minute</a></strong>
-                  <a href="https://github.com/MilkClouds/libero-in-a-minute/stargazers"><img
-                      src="https://img.shields.io/github/stars/MilkClouds/libero-in-a-minute?style=flat&amp;logo=github&amp;label="
-                      alt="GitHub stars"></a>
-                  <ul>
-                    <li>A 23M-parameter robot policy achieving 95.2% on LIBERO (mean of three seeds), trained in
-                      50 seconds on one H100. Training time excludes data preparation and evaluation.</li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:0px 16px;width:100%;vertical-align:middle">
-                  <strong><a
-                      href="https://github.com/MilkClouds/awesome-vla-study">MilkClouds/awesome-vla-study</a></strong>
-                  <a href="https://github.com/MilkClouds/awesome-vla-study/stargazers"><img
-                      src="https://img.shields.io/github/stars/MilkClouds/awesome-vla-study?style=flat&amp;logo=github&amp;label="
-                      alt="GitHub stars"></a>
-                  <ul>
-                    <li>A structured reading list on Vision-Language-Action (VLA) models, from diffusion/flow matching
-                      foundations through state-of-the-art robot foundation model architectures to data scaling, RL
-                      fine-tuning, and world models.</li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:0px 16px;width:100%;vertical-align:middle">
-                  <strong><a href="https://github.com/MilkClouds/vla0-trl">MilkClouds/vla0-trl</a></strong>
-                  <a href="https://github.com/MilkClouds/vla0-trl/stargazers"><img
-                      src="https://img.shields.io/github/stars/MilkClouds/vla0-trl?style=flat&amp;logo=github&amp;label="
-                      alt="GitHub stars"></a>
-                  <ul>
-                    <li>Unofficial reimplementation of VLA-0 using TRL's SFTTrainer. While common VLA codebases are over
-                      10,000 lines, vla0-trl contains only ~1,200 lines total. Gets ~92% on LIBERO by just fine-tuning
-                      Qwen2.5-VL to predict actions as text, without any custom architecture.</li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:0px 16px;width:100%;vertical-align:middle">
-                  <strong><a href="https://github.com/open-world-agents">open-world-agents</a></strong>
-                  <a href="https://github.com/open-world-agents/open-world-agents/stargazers"><img
-                      src="https://img.shields.io/github/stars/open-world-agents/open-world-agents?style=flat&amp;logo=github&amp;label="
-                      alt="GitHub stars"></a>
-                  <ul>
-                    <li>Core contributor and maintainer with 250+ merged PRs. Built comprehensive multimodal desktop
-                      agent framework including optimized data collection tool (<a
-                        href="https://github.com/open-world-agents/ocap">ocap</a>), standardized efficient data format
-                      (<a
-                        href="https://open-world-agents.github.io/open-world-agents/data/technical-reference/format-guide/">OWAMcap</a>),
-                      <a href="https://github.com/open-world-agents/owa-dataset-visualizer">dataset visualizer</a>,
-                      multimedia data management/processing pipelines, agent training, Python packaging, and CI/CD
-                      infrastructure.</li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:0px 16px;width:100%;vertical-align:middle">
-                  Other projects are listed at <a
-                    href="https://github.com/MilkClouds#open-source-projects">github.com/MilkClouds</a>.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <!-- Awards Section -->
-          <table
-            style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr>
-                <td style="padding:16px;width:100%;vertical-align:middle">
-                  <h2>Awards & Honors</h2>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <table
-            style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr>
-                <td style="padding:0px;width:100%;vertical-align:middle">
-                  <strong>Youlchon AI Young Researcher Scholarship</strong> (Sept 2026)
-                  <ul>
-                    <li>Awarded by the Nongshim Youlchon Foundation through the SNU AI Institute for outstanding
-                      research in applied AI (AI+X).</li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:0px;width:100%;vertical-align:middle">
-                  <strong>Presidential Science Scholarship</strong> (June 2026 &ndash; Present)
-                  <ul>
-                    <li>Korea's national scholarship for top science &amp; engineering undergraduates, conferred in the
-                      President's name; covers full tuition plus a study stipend.</li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:0px;width:100%;vertical-align:middle">
-                  <strong><a href="https://qhack.ai">QHack Coding Challenge</a></strong> (2023 and 2024)
-                  <ul>
-                    <li>Ranked <strong>4th/793</strong> teams in 2023, Ranked <strong>3rd/618</strong> teams in 2024.
-                    </li>
-                    <li>Contest implementing quantum algorithms, quantum machine learning, quantum chemistry, and
-                      brain-teasing puzzles.</li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:0px;width:100%;vertical-align:middle">
-                  <strong><a href="https://qhackathon.kr/">2023 Quantum Hackathon</a></strong> (2023)
-                  <ul>
-                    <li><strong>1st place, Minister of Science and ICT Award</strong></li>
-                    <li>Topic: Utilizing symmetry to solve variational quantum algorithm (quantum machine learning)
-                      efficiently.</li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:0px;width:100%;vertical-align:middle">
-                  <strong><a href="https://campaign.naver.com/clova_airush/">NAVER CLOVA AI RUSH 2022</a></strong> (July
-                  – Sept 2022)
-                  <ul>
-                    <li><strong>3rd place</strong> on Landmark Detection (3,000,000 KRW)</li>
-                    <li><strong>2nd place</strong> on Shopping User Embedding Extraction, Classification (7,000,000 KRW)
-                    </li>
-                  </ul>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:0px;width:100%;vertical-align:middle">
-                  <strong>Google Codejam 2022</strong> (2022)
-                  <ul>
-                    <li>Round 3, 546th (awarded T-Shirt).</li>
-                  </ul>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <!-- Footer -->
-          <table
-            style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-            <tbody>
-              <tr>
-                <td style="padding:0px">
-                  <br>
-                  <p style="text-align:right;font-size:small;">
-                    Website source code available on <a href="https://github.com/MilkClouds/suhwanchoi.me">GitHub</a>.
-                  </p>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  </div>
+  <section id="research">
+    <div class="heading">
+      <h2>Research</h2>
+      <button id="motion" hidden>Pause videos</button>
+      <div class="filter" role="group" aria-label="Show publications" hidden>
+        <button aria-pressed="true">Selected</button>
+        <button aria-pressed="false">All <span>12</span></button>
+      </div>
+    </div>
+    <div class="papers">
+      <article class="paper selected" data-order="4">
+        <a class="preview pp" href="media/pp.mp4" aria-label="Play PonderPounce" data-caption="PonderPounce · Four RoboMME tasks at adjusted speeds">
+          <img src="media/pp.webp" alt="Four RoboMME tasks. Pick three previously marked cubes, track a hidden red cube, follow a demonstrated route around four posts, and swing a green cube back and forth three times." loading="lazy">
+        </a>
+        <div>
+          <h3><a href="https://worv-ai.github.io/ponderpounce/">PonderPounce: A Pretrained MLLM as an Episode Context Engine for Robot Control</a></h3>
+          <p class="authors"><strong>Suhwan Choi*</strong>, <a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>*, Sungkyung Kim, <a href="https://alohays.github.io/">Yunsung Lee</a>†, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a>†</p>
+          <p class="venue">NeurIPS 2026 Workshop (Robot Learning)</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2608.24115">paper</a>
+            <a href="https://worv-ai.github.io/ponderpounce/">project</a>
+            <a href="https://github.com/worv-ai/PonderPounce">code</a>
+            <a href="https://www.robot-learning.ml/2026/papers/">workshop</a>
+          </div>
+          <p class="summary">PonderPounce uses a multimodal model’s context window as memory. We jointly train the MLLM (System 2) and a π<sub>0.5</sub>-based controller (System 1).</p>
+        </div>
+      </article>
+      <article class="paper selected" data-order="7">
+        <a class="preview d2e" href="media/d2e.mp4" aria-label="Play D2E" data-caption="D2E · Desktop data and SO101 transfer (right, 4×)">
+          <img src="media/d2e.webp" alt="Desktop gameplay alongside an SO101 arm placing a blue cube in a box" loading="lazy">
+        </a>
+        <div>
+          <!-- Source poster: https://docs.google.com/presentation/d/1dr2vmS6PQZRJ-fEeRSksxsVWqmyoeh-CBJszkSiXLNU -->
+          <h3><a href="https://worv-ai.github.io/d2e/">D2E: Scaling Vision-Action Pretraining on Desktop Data for Transfer to Embodied AI</a></h3>
+          <p class="authors"><strong>Suhwan Choi*</strong>, <a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>*, <a href="https://haebin.world/">Haebin Seong</a>*, <a href="https://minchankim.me/">Minchan Kim</a>, Minyeong Kim, <a href="https://yongjuncho.com/">Yongjun Cho</a>, Yoonshik Kim, Yubeen Park, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a>†, <a href="https://alohays.github.io/">Yunsung Lee</a>†</p>
+          <p class="venue">ICLR 2026</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2510.05684">paper</a>
+            <a href="https://worv-ai.github.io/d2e/">project</a>
+            <a href="posters/d2e.pdf">poster</a>
+          </div>
+          <p class="summary">Vision-action pretraining on desktop gameplay transfers to robotic manipulation and navigation. The best results for each task reached <b>96.6% on LIBERO</b> and <b>83.3% on CANVAS</b>.</p>
+        </div>
+      </article>
+      <article class="paper selected" data-order="6">
+        <a class="preview eval" href="media/eval.webp" aria-label="View vla-eval" data-caption="vla-eval · Figure 1 from the paper">
+          <img src="media/eval-overview.svg" alt="A common interface connects multiple models to multiple benchmarks." loading="lazy">
+        </a>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2603.13966">vla-eval: A Unified Evaluation Harness for Vision-Language-Action Models</a></h3>
+          <p class="authors"><strong>Suhwan Choi</strong>, <a href="https://alohays.github.io/">Yunsung Lee</a>, Yubeen Park, <a href="https://cdjkim.github.io/">Chris Dongjoo Kim</a>, <a href="https://ranjaykrishna.com/">Ranjay Krishna</a>, <a href="https://homes.cs.washington.edu/~fox/">Dieter Fox</a>, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a></p>
+          <p class="venue">ICRA 2026 Workshop (VLA Pipelines for Real Robots)</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2603.13966">paper</a>
+            <a href="https://github.com/allenai/vla-evaluation-harness">code</a>
+            <a href="https://allenai.github.io/vla-evaluation-harness/leaderboard/">leaderboard</a>
+            <a href="posters/vla-eval.pdf">poster</a>
+            <a href="https://icra2026vlapipeline.github.io/">workshop</a>
+          </div>
+          <p class="summary">A shared interface lets each model run across benchmarks with a single integration.</p>
+        </div>
+      </article>
+      <article class="paper selected" data-order="2">
+        <a class="preview molmo" href="media/molmo.webp" aria-label="View Molmo3">
+          <img src="media/molmo.webp" alt="Molmo3 interactive 3D grounding example" loading="lazy">
+        </a>
+        <div>
+          <h3><a href="https://allenai.org/papers/molmo3">Molmo3: Unifying Visual Grounding and 3D Understanding in a Fully Open Vision-Language Model</a></h3>
+          <p class="authors"><a href="https://cdjkim.github.io/">Chris Dongjoo Kim</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>*, <a href="https://sangho-vision.github.io/">Sangho Lee</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>*, <a href="https://chrisc36.github.io/">Christopher Clark</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>*, <a href="https://heeseungyun.com/">Heeseung Yun</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>, <a href="https://jaehyeon-son.github.io/">Jaehyeon Son</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>, <strong>Suhwan Choi</strong><sup class="core" aria-label="Core contributor" role="img">♥</sup>, Yeonseok Jung<sup class="core" aria-label="Core contributor" role="img">♥</sup>, Taira Anderson<sup class="core" aria-label="Core contributor" role="img">♥</sup>, <a href="https://oddqueue.github.io/">Sangkyu Lee</a>, <a href="https://weikaih04.github.io/">Weikai Huang</a>, <a href="https://savya08.github.io/">Savya Khosla</a>, <a href="https://yueyang.ai/">Yue Yang</a>, Vincent Shao, <a href="https://j-min.io/">Jaemin Cho</a>, <a href="https://rohun-tripathi.github.io/">Rohun Tripathi</a>, <a href="https://jason718.github.io/">Zhongzheng Ren</a>, <a href="https://jaesungpark96.github.io/">Jae Sung Park</a>, Winson Han, <a href="https://faculty.cc.gatech.edu/~zk15/">Zsolt Kira</a>, <a href="https://vision.snu.ac.kr/gunhee/">Gunhee Kim</a>, <a href="https://ranjaykrishna.com/">Ranjay Krishna</a><sup class="core" aria-label="Core contributor" role="img">♥</sup>, <a href="https://nasmith.github.io/">Noah A. Smith</a><sup class="core" aria-label="Core contributor" role="img">♥</sup></p>
+          <p class="venue">Technical report 2026 <span class="core-note">· <span class="core">♥</span> Core contributor</span></p>
+          <div class="links">
+            <a href="https://allenai.org/papers/molmo3">report</a>
+            <a href="https://allenai.org/blog/molmo3">project</a>
+          </div>
+          <p class="summary">I led a controlled comparison of backbones for vision-language-action models, helped curate Molmo3-ER, and wrote the multiple-choice questions for DoPoints.</p>
+        </div>
+      </article>
+      <article class="paper selected" data-order="10">
+        <a class="preview canvas" href="media/canvas.mp4" aria-label="Play CANVAS" data-caption="CANVAS · Crosswalk in simulation (5.2×)">
+          <img src="media/canvas.webp" alt="The simulated agent takes the crosswalk despite a misleading route sketch." loading="lazy">
+        </a>
+        <div>
+          <!-- Source slides (likely ICRA 2025): https://docs.google.com/presentation/d/1u5mTE4779CQkBhvjqRy0gqQt_cBZ3h5Y9xOSEhlb0es -->
+          <h3><a href="https://worv-ai.github.io/canvas/">CANVAS: Commonsense-Aware Navigation System for Intuitive Human-Robot Interaction</a></h3>
+          <p class="authors"><strong>Suhwan Choi*</strong>, <a href="https://yongjuncho.com/">Yongjun Cho</a>*, <a href="https://minchankim.me/">Minchan Kim</a>*, <a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>*, Myunchul Joe, Yubeen Park, Minseo Kim, Sungwoong Kim, Sungjae Lee, Hwiseong Park, <a href="https://jiwanchung.github.io/">Jiwan Chung</a>, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a>†</p>
+          <p class="venue">ICRA 2025</p>
+          <!-- Source slides (NeurIPS 2024 Open-World Agents Workshop): https://docs.google.com/presentation/d/15eT-dSl6u9dxlwwbT375c0wHcRRez0SIezvXTOpyLlU -->
+          <a class="award" href="https://sites.google.com/view/open-world-agents/awards">Outstanding Paper Award (3%) · NeurIPS 2024 Open-World Agents Workshop</a>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2410.01273">paper</a>
+            <a href="https://worv-ai.github.io/canvas/">project</a>
+            <a href="posters/canvas.pdf">poster</a>
+          </div>
+          <p class="summary">CANVAS interprets navigation instructions in context. Here it takes the crosswalk even though the user’s sketch leads elsewhere.</p>
+        </div>
+      </article>
+      <article class="paper" data-order="0">
+        <a class="preview cook" href="media/cook.mp4" aria-label="Play COOK-E" data-caption="COOK-E · Simulated kitchen collaboration (1.65×)">
+          <img src="media/cook.webp" alt="A simulated human partner and a robot prepare canapés together." loading="lazy">
+        </a>
+        <div>
+          <h3><a href="https://worv-ai.github.io/COOK-E/">COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks</a></h3>
+          <p class="authors"><a href="https://jinlovespho.github.io/">Jin Hyeon Kim</a>*, <a href="https://jeonseonghu.github.io/">Seonghu Jeon</a>*, Hyunkoo Lee*, Tongmin Kim*, <a href="https://junsu-kim.com/">Junsu Kim</a>*, MinSeo Kim*, Jiwon Kang*, <a href="https://acensia.github.io/">Junhyeok Choi</a>*, <strong>Suhwan Choi*</strong>, <a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>*, Woojin Cheong*, Jaeeun Lee*, <a href="https://www.kyochul.com/">Kyochul Jang</a>, <a href="https://onground-korea.github.io/">Jisang Han</a>, <a href="https://hyeongminlee.github.io/">Hyeongmin Lee</a>, <a href="https://yukezhu.me/">Yuke Zhu</a>, <a href="https://faculty.cc.gatech.edu/~danfei/">Danfei Xu</a>, <a href="https://jiajunwu.com/">Jiajun Wu</a>, <a href="https://people.inf.ethz.ch/pomarc/">Marc Pollefeys</a>, <a href="https://sunghwanhong.github.io/">Sunghwan Hong</a>†, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a>†, <a href="https://cvlab.kaist.ac.kr/members/faculty/">Seungryong Kim</a>†, <a href="https://alohays.github.io/">Yunsung Lee</a>†</p>
+          <p class="venue">arXiv 2026</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2612.27404">paper</a>
+            <a href="https://worv-ai.github.io/COOK-E/">project</a>
+            <a href="https://github.com/worv-ai/COOK-E">code</a>
+            <a href="https://worv-ai.github.io/COOK-E/leaderboard.html">leaderboard</a>
+          </div>
+          <p class="summary">COOK-E measures team efficiency and human effort in collaborative kitchen tasks. The clip shows a simulated partner preparing canapés alongside a robot.</p>
+        </div>
+      </article>
+      <article class="paper" data-order="1">
+        <a class="preview collaparte" href="media/collaparte.mp4" aria-label="Play CollaParte">
+          <img src="media/collaparte.webp" alt="One arm pauses and the other tilts the pot while lifting it." loading="lazy">
+        </a>
+        <div>
+          <h3><a href="https://worv-ai.github.io/collaparte/">Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners</a></h3>
+          <p class="authors"><a href="https://hyeongminlee.github.io/">Hyeongmin Lee</a>*†, <a href="https://jeonseonghu.github.io/">Seonghu Jeon</a>*, <a href="https://sunghwanhong.github.io/">Sunghwan Hong</a>, <a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>, <strong>Suhwan Choi</strong>, <a href="https://jinlovespho.github.io/">Jin Hyeon Kim</a>, <a href="https://cvlab.kaist.ac.kr/members/faculty/">Seungryong Kim</a>†, <a href="https://alohays.github.io/">Yunsung Lee</a>†</p>
+          <p class="venue">arXiv 2026</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2612.17541">paper</a>
+            <a href="https://worv-ai.github.io/collaparte/">project</a>
+            <a href="https://github.com/worv-ai/collaparte">code</a>
+          </div>
+          <p class="summary">CollaParte shows how action-chunk leakage can cause a robot to move on before its partner is ready. Fermata reduces these premature departures.</p>
+        </div>
+      </article>
+      <article class="paper" data-order="3">
+        <a class="preview wm" href="media/wm.webp" aria-label="View PonderPounce-WM">
+          <img src="media/wm.webp" alt="Training a robot policy with future feature prediction" loading="lazy">
+        </a>
+        <div>
+          <h3><a href="https://worv-ai.github.io/ponderpounce-wm/">PonderPounce-WM: When Does Predicting the Future Help Context-Dependent Robot Control?</a></h3>
+          <p class="authors"><a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>, <strong>Suhwan Choi</strong>, <a href="https://alohays.github.io/">Yunsung Lee</a>†, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a>†</p>
+          <p class="venue">NeurIPS 2026 Workshop (PhysWorldAI)</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2611.26996">paper</a>
+            <a href="https://worv-ai.github.io/ponderpounce-wm/">project</a>
+          </div>
+          <p class="summary">Predicting future features during training helps robots act on past context without predicting the future at inference time.</p>
+          <!-- Future features provide auxiliary supervision. Predicted future tokens are not passed directly to the policy. -->
+        </div>
+      </article>
+      <article class="paper" data-order="5">
+        <a class="preview world" href="media/world.mp4" aria-label="Play WorldCam">
+          <img src="media/world.webp" alt="Camera-controlled movement in a generated game world" loading="lazy">
+        </a>
+        <div>
+          <h3><a href="https://cvlab-kaist.github.io/WorldCam/">WorldCam: Interactive Autoregressive 3D Gaming Worlds with Camera Pose as a Unifying Geometric Representation</a></h3>
+          <p class="authors"><a href="https://nam-jisu.github.io/">Jisu Nam</a>, <a href="https://yiconghong.github.io/">Yicong Hong</a>, <a href="https://paulchhuang.github.io/">Chun-Hao Paul Huang</a>, Feng Liu, <a href="https://joungbinlee.github.io/">JoungBin Lee</a>, <a href="https://rlawldud53.github.io/">Jiyoung Kim</a>, <a href="https://jinsy515.github.io/my-page/">Siyoon Jin</a>, <a href="https://alohays.github.io/">Yunsung Lee</a>, <a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>, <strong>Suhwan Choi</strong>, <a href="https://cvlab.kaist.ac.kr/members/faculty/">Seungryong Kim</a>†, <a href="https://yzhou359.github.io/">Yang Zhou</a>†</p>
+          <p class="venue">CVPR 2026 Workshop (Video World Models)</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2603.16871">paper</a>
+            <a href="https://cvlab-kaist.github.io/WorldCam/">project</a>
+            <a href="https://videoworldmodel-workshop.github.io/">workshop</a>
+          </div>
+          <p class="summary">WorldCam uses camera pose to translate player actions into precise viewpoint changes while maintaining 3D consistency over long sequences.</p>
+        </div>
+      </article>
+      <article class="paper" data-order="8">
+        <a class="preview cost" href="media/cost.mp4" aria-label="Play CostNav" data-caption="CostNav · Cargo and street views (3×)">
+          <img src="media/cost.webp" alt="A simulated delivery robot tips over and spills its cargo." loading="lazy">
+        </a>
+        <div>
+          <h3><a href="https://worv-ai.github.io/costnav/">CostNav: A Navigation Benchmark for Real-World Economic-Cost Evaluation of Physical AI Agents</a></h3>
+          <p class="authors"><a href="https://haebin.world/">Haebin Seong</a>*, Sungmin Kim*, <a href="https://yongjuncho.com/">Yongjun Cho</a>*, Myunchul Joe, <a href="https://posgnu.github.io/">Geunwoo Kim</a>, Yubeen Park, Sunhoo Kim, Samwoo Seong, Yoonshik Kim, <strong>Suhwan Choi</strong>, <a href="https://jaeyoonjung.me/">Jaeyoon Jung</a>, Jiyong Youn, Jinmyung Kwak, Sunghee Ahn, Jaemin Lee, Younggil Do, Seungyeop Yi, Woojin Cheong, Minhyeok Oh, <a href="https://minchankim.me/">Minchan Kim</a>, <a href="https://erjui.github.io/">Seongjae Kang</a>, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a>†, <a href="https://alohays.github.io/">Yunsung Lee</a>†</p>
+          <p class="venue">CoRL 2026</p>
+          <small>Also at CVPR 2026 ScaleBot Workshop</small>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2511.20216">paper</a>
+            <a href="https://worv-ai.github.io/costnav/">project</a>
+            <a href="https://github.com/worv-ai/CostNav">code</a>
+            <a href="https://scalebot-workshop.github.io/">workshop</a>
+          </div>
+          <p class="summary">How much does a failed delivery cost? CostNav simulates failures such as spilled cargo and measures their impact on revenue.</p>
+        </div>
+      </article>
+      <article class="paper" data-order="9">
+        <a class="preview orthogonal" href="media/orthogonal.webp" aria-label="View Orthogonal updates">
+          <img src="media/orthogonal.webp" alt="Orthogonal residual updates" loading="lazy">
+        </a>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2505.11881">Revisiting Residual Connections: Orthogonal Updates for Stable and Efficient Deep Networks</a></h3>
+          <p class="authors">Giyeong Oh, Woohyun Cho, Siyeol Kim, <strong>Suhwan Choi</strong>, <a href="https://yj-yu.github.io/home/">Youngjae Yu</a>†</p>
+          <p class="venue">NeurIPS 2025</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2505.11881">paper</a>
+          </div>
+          <p class="summary">We study how constraining residual updates to be orthogonal improves training stability and efficiency.</p>
+        </div>
+      </article>
+      <article class="paper" data-order="11">
+        <a class="preview esreal" href="media/esreal.webp" aria-label="View ESREAL">
+          <img src="media/esreal.webp" alt="Semantic reconstruction for visual grounding" loading="lazy">
+        </a>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2403.16167">ESREAL: Exploiting Semantic Reconstruction to Mitigate Hallucinations in Vision-Language Models</a></h3>
+          <p class="authors"><a href="https://minchankim.me/">Minchan Kim</a>*, Minyeong Kim*, <a href="https://heatz123.github.io/">Junik Bae</a>*, <strong>Suhwan Choi</strong>, Sungkyung Kim, <a href="https://sites.google.com/view/buru-chang/">Buru Chang</a>†</p>
+          <p class="venue">ECCV 2024</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2403.16167">paper</a>
+          </div>
+          <p class="summary">ESREAL reconstructs images from captions to identify and penalize hallucinated details.</p>
+        </div>
+      </article>
+    </div>
+    <p class="legend">* Equal contribution &nbsp; · &nbsp; † Corresponding author</p>
+  </section>
+  <section id="engineering">
+    <div class="heading">
+      <h2>Research Engineering &amp; Open Source</h2>
+      <a href="https://github.com/MilkClouds#open-source-projects">More on GitHub</a>
+    </div>
+    <div class="tools">
+      <!-- Newest first by primary development period, excluding maintenance. -->
+      <article>
+        <div class="figures">
+          <a class="preview" href="media/libero.png" aria-label="View LIBERO training time and success rate" data-caption="LIBERO training time and success rate">
+            <img src="media/libero.png" alt="LIBERO success versus GPU time and the loss curve for the 50-second training run." loading="lazy">
+          </a>
+        </div>
+        <div>
+          <h3><a href="https://github.com/MilkClouds/libero-in-a-minute">libero-in-a-minute</a> <a class="stars" href="https://github.com/MilkClouds/libero-in-a-minute/stargazers">10 <span>GitHub stars</span></a></h3>
+          <!-- Mean over three seeds. Training time excludes data preparation and evaluation. -->
+          <p>A 23M-parameter policy in 573 lines of code achieves <b>95.2% success</b> across all four LIBERO suites after <b>50 seconds of training on one H100</b>.</p>
+        </div>
+      </article>
+      <article>
+        <div class="figures">
+          <a class="preview" href="media/epishelf.svg" aria-label="View Epishelf · From datasets to training samples" data-caption="Epishelf · From datasets to training samples">
+            <img src="media/epishelf.svg" alt="Native datasets share an episode interface with separate streams for cameras, states and actions." loading="lazy">
+          </a>
+        </div>
+        <div>
+          <h3><a href="https://github.com/epishelf/epishelf">Epishelf</a> <a class="stars" href="https://github.com/epishelf/epishelf/stargazers">3 <span>GitHub stars</span></a></h3>
+          <p>A unified episode interface reads robot datasets without conversion and preserves each sensor stream’s original timestamps. Built on <a href="https://github.com/epishelf/MediaRef">MediaRef</a>, <a href="https://github.com/epishelf/tensorcodec">TensorCodec</a>, and <a href="#blobpack">blobpack</a>.</p>
+        </div>
+      </article>
+      <article id="blobpack">
+        <div class="figures">
+          <a class="preview" href="media/blobpack.svg" aria-label="View blobpack storage layout" data-caption="blobpack · Storage layout">
+            <img src="media/blobpack.svg" alt="A table stores labels and references to images and videos in uncompressed ZIP shards." loading="lazy">
+          </a>
+        </div>
+        <div>
+          <h3><a href="https://github.com/epishelf/blobpack">blobpack</a> <a class="stars" href="https://github.com/epishelf/blobpack/stargazers">1 <span>GitHub stars</span></a></h3>
+          <p>blobpack bundles millions of binary objects into standard ZIP archives. Each blob has its own URI and opens as a seekable file, even on object storage. On shared storage, blobpack achieved <b>2.2× the random-read throughput</b> of loose files in a&nbsp;<a class="preview inline" href="media/blobpack-throughput.png" aria-label="View blobpack throughput benchmark" data-caption="blobpack · COCO throughput including JPEG decoding">40,000&#8209;image COCO benchmark</a>.</p>
+        </div>
+      </article>
+      <article>
+        <div class="figures">
+          <a class="preview" href="media/evaluation-time.png" aria-label="View vla-eval · Sequential and batch-parallel evaluation" data-caption="vla-eval · Sequential and batch-parallel evaluation">
+            <img src="media/evaluation-time.png" alt="Parallel evaluation speedups of 47× on LIBERO, 16× on CALVIN and 12× on SimplerEnv." loading="lazy">
+          </a>
+        </div>
+        <div>
+          <h3><a href="https://github.com/allenai/vla-evaluation-harness">vla-eval</a> <a class="stars" href="https://github.com/allenai/vla-evaluation-harness/stargazers">693 <span>GitHub stars</span></a></h3>
+          <!-- The paper reports up to 47× wall-clock speedup. -->
+          <p>Primary author of a unified VLA evaluation framework with isolated benchmark environments. Episode sharding and batched inference cut runtime for 2,000 LIBERO episodes on one H100 <b>from 14 hours to 18 minutes</b>. The <a href="https://allenai.github.io/vla-evaluation-harness/leaderboard/">leaderboard</a> covers 2,400+ models across 18 benchmarks.</p>
+        </div>
+      </article>
+      <article>
+        <div class="figures">
+          <a class="syllabus" href="https://github.com/MilkClouds/awesome-vla-study" aria-label="View the 14-week reading plan">
+            <span>1–3</span> Generative models
+            <span>4–5</span> Robot policies
+            <span>6–7</span> Architectures
+            <span>8–9</span> Data scaling
+            <span>10–11</span> Efficient inference
+            <span>12–14</span> RL and world models
+          </a>
+        </div>
+        <div>
+          <h3><a href="https://github.com/MilkClouds/awesome-vla-study">awesome-vla-study</a> <a class="stars" href="https://github.com/MilkClouds/awesome-vla-study/stargazers">427 <span>GitHub stars</span></a></h3>
+          <!-- Also covers data scaling and reinforcement learning fine-tuning. -->
+          <p>A 14-week reading guide to vision-language-action models.</p>
+        </div>
+      </article>
+      <article>
+        <div class="figures">
+          <a class="preview" href="media/vla0-loss.png" aria-label="View vla0-trl · Training metrics" data-caption="vla0-trl · Training metrics">
+            <img src="media/vla0-loss.png" alt="Mean token accuracy rises as training loss falls." loading="lazy">
+          </a>
+        </div>
+        <div>
+          <h3><a href="https://github.com/MilkClouds/vla0-trl">vla0-trl</a> <a class="stars" href="https://github.com/MilkClouds/vla0-trl/stargazers">83 <span>GitHub stars</span></a></h3>
+          <!-- The original comparison was with VLA codebases exceeding 10,000 lines. -->
+          <p>A minimal reproduction of VLA-0 in about <b>1,200 lines of code</b>. Fine-tuning Qwen2.5-VL to predict actions as text with TRL’s SFTTrainer achieves ~92% success on LIBERO without a custom architecture.</p>
+        </div>
+      </article>
+      <article>
+        <div class="figures">
+          <figure class="owa">
+            <a class="preview" href="media/owa-replay.mp4" aria-label="Play two D2E recordings with synchronized input timelines" data-caption="Open World Agents · Recorded inputs at the white line (RMB = right mouse button)">
+              <img src="media/owa-replay.webp" width="704" height="1128" alt="Driving and first-person gameplay with synchronized timelines showing when each key or mouse button is held." loading="lazy">
+            </a>
+            <figcaption><a href="https://huggingface.co/datasets/open-world-agents/D2E-480p">D2E-480p</a></figcaption>
+          </figure>
+        </div>
+        <div>
+          <h3><a href="https://github.com/open-world-agents/open-world-agents">Open World Agents</a> <a class="stars" href="https://github.com/open-world-agents/open-world-agents/stargazers">43 <span>GitHub stars</span></a></h3>
+          <!-- 250+ merged PRs. Additional work included Python packaging and CI/CD. -->
+          <p>Core contributor and maintainer of an open-source toolkit for recording desktop interactions, inspecting datasets, and training agents.</p>
+          <ul>
+            <li><a href="https://github.com/open-world-agents/ocap">ocap</a> uses GStreamer and GPU encoding to record the Windows desktop in sync with audio, keystrokes, mouse input, and window events.</li>
+            <li><a href="https://open-world-agents.github.io/open-world-agents/data/technical-reference/format-guide/">OWAMcap</a> links timestamped events to frames in separate video files, so researchers can search input logs without reading the video.</li>
+            <li>The <a href="https://github.com/open-world-agents/owa-dataset-visualizer">browser viewer</a> uses the MCAP index to jump to any timestamp and replay keystrokes and mouse actions in sync with the video.</li>
+            <!-- Prototype benchmark. <li>The <a href="https://github.com/open-world-agents/open-world-agents/tree/main/projects/video-decoding-server">video decoding server</a> batches frame requests with NVIDIA Triton and PyAV. It served <b>618 requests/s</b> on 16 CPU cores at 64 concurrent requests.</li> -->
+            <li><a href="https://github.com/open-world-agents/open-world-agents/tree/main/projects/owa-data">owa-data</a> turns <b>300+ hours of recordings</b> into training sequences <b>in under an hour</b> without decoding video.</li>
+            <li>For <a href="https://worv-ai.github.io/d2e/">D2E</a>, we pretrained InternVL3-1B on <b>1,000+ hours of pseudo-labeled gameplay</b> in <b>~6 hours per epoch</b> on four DGX H100 nodes.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="experience">
+    <div class="heading"><h2>Experience</h2></div>
+    <article class="entry">
+      <span class="date">Feb 2024 – Present</span>
+      <h3><a href="https://maum.ai/">Maum.AI</a></h3>
+      <p><em>Principal Researcher (since Feb 2025)</em></p>
+      <ul>
+        <li>Founded the autonomous robotics division as its first researcher, set its research direction, and grew the team to 10 researchers.</li>
+        <li>Led the buildout of <a href="blog/posts/building-core.html">CORE</a>, starting with 96 H100 GPUs on 12 DGX nodes. Built a command-line client for submitting and monitoring jobs across on-premises and cloud Slurm clusters.</li>
+        <!-- <li>Implemented company-wide Notion workspace enhancing productivity and streamlining workflows. <a href="https://milkclouds.notion.site/DBs-template-1816b908318e809e9f93ecbfe7d4ca86">[Template]</a></li> -->
+      </ul>
+    </article>
+    <article class="entry">
+      <span class="date">Jul 2023 – Jan 2024</span>
+      <h3><a href="https://hyperconnect.com/">Hyperconnect</a></h3>
+      <p><em>Machine Learning Engineer Intern</em></p>
+      <ul>
+        <li>Worked on diffusion-based personalized profile image generation for real-world applications.</li>
+      </ul>
+    </article>
+  </section>
+  <section>
+    <div class="heading"><h2>Talks</h2></div>
+    <article class="entry">
+      <time datetime="2026-09-19">Sep 2026</time>
+      <!-- Source slides: https://docs.google.com/presentation/d/1fd1i5-35wzrc9alIRthJTdpurpTgpQfelAkHLa9Mvlc -->
+      <h3><a href="talks/beyond-brains.pdf">Beyond Powerful Brains, VLAs, and WAMs: Rethinking the Cognitive and Sensorimotor Foundations of Embodied Intelligence</a></h3>
+      <p><a href="https://deepest.ai/">Deepest, SNU Deep Learning Society</a> · <a href="talks/beyond-brains.pdf">Slides</a></p>
+    </article>
+  </section>
+  <section>
+    <div class="heading"><h2>Awards &amp; Honors</h2></div>
+    <ul class="awards">
+      <li><span class="date">2026</span>Youlchon AI Young Researcher Scholarship</li>
+      <!-- Sep 2026. Awarded by the Nongshim Youlchon Foundation through the SNU AI Institute for outstanding research in applied AI (AI+X). -->
+      <li><span class="date">2026 – Present</span>Presidential Science Scholarship</li>
+      <!-- Since Jun 2026. National scholarship conferred in the President’s name for science and engineering undergraduates in Korea. Covers full tuition and a study stipend. -->
+      <li><span class="date">2024, 2023</span><a href="https://qhack.ai">QHack Coding Challenge</a> · 3rd of 618 and 4th of 793 teams</li>
+      <!-- Placed 3rd of 618 teams in 2024 and 4th of 793 in 2023. Tasks covered quantum algorithms, quantum machine learning, quantum chemistry, and puzzles. -->
+      <li><span class="date">2023</span><a href="https://qhackathon.kr/">Quantum Hackathon</a> · 1st place, Minister of Science and ICT Award</li>
+      <!-- Used symmetry to improve the efficiency of variational quantum algorithms for quantum machine learning. -->
+      <li><span class="date">2022</span><a href="https://campaign.naver.com/clova_airush/">NAVER CLOVA AI RUSH</a> · 2nd in shopping user embeddings and 3rd in landmark detection</li>
+      <!--
+        Jul – Sep 2022.
+        2nd place on Shopping User Embedding Extraction, Classification (7,000,000 KRW)
+        3rd place on Landmark Detection (3,000,000 KRW)
+      -->
+      <li><span class="date">2022</span>Google Code Jam · Round 3, 546th place</li>
+      <!-- Received a T-shirt for the Round 3 result. -->
+    </ul>
+  </section>
+</main>
+<footer class="wrap">
+  <span>Thanks to <a href="https://jonbarron.info/">Jon Barron</a> for the <a href="https://github.com/jonbarron/jonbarron.github.io">original website template</a>.</span>
+  <a href="https://github.com/MilkClouds/suhwanchoi.me">Website source</a>
+</footer>
+<dialog aria-labelledby="caption">
+  <form method="dialog"><span><strong id="caption"></strong><span id="owa-credit" hidden> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></span></span><button aria-label="Close">×</button></form>
+  <div></div>
+</dialog>
 </body>
-
 </html>

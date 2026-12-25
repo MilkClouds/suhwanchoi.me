@@ -12,3 +12,6 @@ site/blog/_site/
 
 # Deployable site assembled by site/scripts/build.sh (served by site/scripts/serve.sh).
 _site/
+
+# Local editorial snapshots
+/.local-backups/

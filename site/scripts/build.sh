@@ -31,3 +31,8 @@ rm -rf "$out"
 cp -r "$root/site/public" "$out"
 rm -f "$out/suhwan_choi_cv.pdf"
 cp "$root/site/cv/suhwan_choi_cv.pdf" "$out/suhwan_choi_cv.pdf"
+
+mkdir -p "$out/posters"
+cp "$root/misc/posters/d2e_poster.pdf" "$out/posters/d2e.pdf"
+cp "$root/misc/posters/vla-eval-poster/poster.pdf" "$out/posters/vla-eval.pdf"
+cp "$root/misc/posters/CANVAS-ICRA2025-POSTER.pdf" "$out/posters/canvas.pdf"

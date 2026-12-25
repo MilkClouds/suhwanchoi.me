@@ -3,6 +3,7 @@ project:
   output-dir: _site
   resources:
     - "posts/**/*.png"
+    - "posts/**/*.mp4"
     - "posts/**/*.jpg"
     - "posts/**/*.svg"
 
@@ -29,10 +30,10 @@ format:
     theme: cosmo
     css:
       - styles/custom.css
-    mainfont: "Lato, Verdana, Helvetica, sans-serif"
+    mainfont: "Inter, sans-serif"
     monofont: "SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace"
     fontsize: 15px
-    linkcolor: "#1772d0"
+    linkcolor: "#304fc0"
     toc: true
     toc-depth: 2
     toc-location: right

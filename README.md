@@ -4,7 +4,7 @@ Personal website, blog, and CV repository. Originally based on [jonbarron.github
 
 ## Structure
 
-- `site/` — everything that builds the deployed website.
+- `site/` — website source and build scripts.
   - `site/public/` — homepage and static assets, deployed to [suhwanchoi.me](https://suhwanchoi.me) via GitHub Actions. The `site/public/blog/` subtree is built from `site/blog/` by Quarto and is **not tracked** in git (see `.gitignore`).
   - `site/blog/` — Quarto source for the blog. Posts live in `site/blog/posts/*.qmd`. Renders into `site/blog/_site/`; `site/scripts/build.sh` copies that output into `site/public/blog/`.
   - `site/cv/` — CV LaTeX source. `site/cv/suhwan_choi_cv.pdf` is **built by `site/scripts/build.sh`** (not tracked in git, see `.gitignore`) and reachable from the site at `/suhwan_choi_cv.pdf` via a symlink in `site/public/` (replaced by the real PDF when the site is assembled into `_site/`).
@@ -13,7 +13,7 @@ Personal website, blog, and CV repository. Originally based on [jonbarron.github
   - `profile/pitch/` — Beamer research pitch deck ([git submodule](https://github.com/MilkClouds/pitch)).
   - `profile/milkclouds/` — [GitHub profile](https://github.com/MilkClouds/milkclouds) (git submodule).
 - `misc/` — everything else.
-  - `misc/posters/` — conference posters (store-only, not web-served).
+  - `misc/posters/` — conference posters. The build copies selected PDFs to `_site/posters/`.
   - `misc/star-manager/` — script to sync GitHub Star Lists (see its own README).
 
 ## How to build CV
