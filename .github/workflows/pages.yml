@@ -26,13 +26,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
+
+      - name: Cache compiled CV
+        id: cv
+        uses: actions/cache@v6
+        with:
+          path: site/cv/suhwan_choi_cv.pdf
+          key: cv-${{ runner.os }}-${{ hashFiles('site/cv/**', 'site/scripts/build.sh', '.github/workflows/pages.yml') }}
 
       # Plain apt install. Caching the downloaded .debs was tried and removed:
       # it saved only ~6s net (the ~95s cost is dpkg unpack/configure, which a
       # .deb cache can't avoid) for a 698MB cache entry. Retry + per-connection
       # timeout so a stalled mirror fails fast and retries instead of hanging.
       - name: Install TeX Live
+        if: steps.cv.outputs.cache-hit != 'true'
         run: |
           opts="-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30"
           sudo apt-get $opts update
@@ -48,6 +56,8 @@ jobs:
         uses: quarto-dev/quarto-actions/setup@v2
 
       - name: Build site
+        env:
+          CV_CACHE_HIT: ${{ steps.cv.outputs.cache-hit }}
         run: bash site/scripts/build.sh
 
       - name: Refresh GitHub star counts
@@ -57,7 +67,7 @@ jobs:
 
       - uses: actions/configure-pages@v6
 
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
