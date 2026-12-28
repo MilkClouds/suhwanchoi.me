@@ -18,8 +18,11 @@ nav a { padding: 6px 0 }
   gap: 0 5%;
   margin: 11px 0 36px;
 }
-.portrait { grid-area: 1/2/3; align-self: center }
-.portrait img { display: block; border-radius: 50%; width: 100%; height: auto }
+.portrait {
+  grid-area: 1/2/3; align-self: center; width: 100%; aspect-ratio: 1;
+  position: relative; overflow: hidden; border-radius: 50%;
+}
+.portrait img { position: absolute; width: 165%; height: auto; left: -46%; top: -52% }
 .bio p { margin: 13px 0 }
 .contacts { text-align: center }
 .contacts a, .links a { display: inline-block }
